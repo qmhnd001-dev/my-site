@@ -1,0 +1,1991 @@
+{
+  "bank": "tahsili-math",
+  "title": "بنك الرياضيات التحصيلية - تسعة فصول",
+  "version": 1,
+  "questions": [
+    {
+      "id": "math-logic-q1",
+      "bank": "tahsili-math",
+      "topic": "المنطق الرياضي والهندسة",
+      "skillId": "tahsili-math-logic",
+      "questionText": "زاويتان متتامتان، قياس إحداهما ٣٠°. ما قياس الزاوية الأخرى؟",
+      "options": [
+        "١٥٠°",
+        "٣٠°",
+        "٧٠°",
+        "٦٠°"
+      ],
+      "correctIndex": 3,
+      "explanation": "الزاويتان المتتامتان مجموعهما ٩٠°. نطرح المعطى: ٩٠ − ٣٠ = ٦٠.",
+      "difficulty": "أساسي"
+    },
+    {
+      "id": "math-logic-q2",
+      "bank": "tahsili-math",
+      "topic": "المنطق الرياضي والهندسة",
+      "skillId": "tahsili-math-logic",
+      "questionText": "زاويتان متتامتان، قياس إحداهما ٤٥°. ما قياس الزاوية الأخرى؟",
+      "options": [
+        "٥٥°",
+        "٤٦",
+        "٤٥°",
+        "١٣٥°"
+      ],
+      "correctIndex": 2,
+      "explanation": "الزاويتان المتتامتان مجموعهما ٩٠°. نطرح المعطى: ٩٠ − ٤٥ = ٤٥.",
+      "difficulty": "أساسي"
+    },
+    {
+      "id": "math-logic-q3",
+      "bank": "tahsili-math",
+      "topic": "المنطق الرياضي والهندسة",
+      "skillId": "tahsili-math-logic",
+      "questionText": "زاويتان متكاملتان بالتجاور، قياس إحداهما ١١٠°. ما قياس الأخرى؟",
+      "options": [
+        "٦٠°",
+        "٧٠°",
+        "-٢٠°",
+        "١١٠°"
+      ],
+      "correctIndex": 1,
+      "explanation": "المتكاملتان بالتجاور مجموعهما ١٨٠°. ١٨٠ − ١١٠ = ٧٠.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-logic-q4",
+      "bank": "tahsili-math",
+      "topic": "المنطق الرياضي والهندسة",
+      "skillId": "tahsili-math-logic",
+      "questionText": "زاويتان متكاملتان بالتجاور، قياس إحداهما ١٢٥°. ما قياس الأخرى؟",
+      "options": [
+        "٥٥°",
+        "-٣٥°",
+        "١٢٥°",
+        "٤٥°"
+      ],
+      "correctIndex": 0,
+      "explanation": "المتكاملتان بالتجاور مجموعهما ١٨٠°. ١٨٠ − ١٢٥ = ٥٥.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-logic-q5",
+      "bank": "tahsili-math",
+      "topic": "المنطق الرياضي والهندسة",
+      "skillId": "tahsili-math-logic",
+      "questionText": "ما نقيض العبارة: «س صحيح وص خاطئ»؟",
+      "options": [
+        "س خاطئ وص صحيح",
+        "س صحيح أو ص خاطئ",
+        "س صحيح وص صحيح",
+        "س خاطئ أو ص صحيح"
+      ],
+      "correctIndex": 3,
+      "explanation": "نقيض (س وص) = (لا س) أو (لا ص). نقيض «ص خاطئ» هو «ص صحيح»، فالنتيجة: س خاطئ أو ص صحيح.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-logic-q6",
+      "bank": "tahsili-math",
+      "topic": "المنطق الرياضي والهندسة",
+      "skillId": "tahsili-math-logic",
+      "questionText": "ما نقيض العبارة: «س صحيح أو ص خاطئ»؟",
+      "options": [
+        "س صحيح وص خاطئ",
+        "س صحيح أو ص صحيح",
+        "س خاطئ وص صحيح",
+        "س خاطئ أو ص صحيح"
+      ],
+      "correctIndex": 2,
+      "explanation": "نقيض (س أو ص) = (لا س) و(لا ص). إذن يصبح كل طرف معكوسًا مع تحويل «أو» إلى «و».",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-logic-q7",
+      "bank": "tahsili-math",
+      "topic": "المنطق الرياضي والهندسة",
+      "skillId": "tahsili-math-logic",
+      "questionText": "ما العكس النقيض للعبارة: «إذا كان س صحيحًا فإن ص صحيحة»؟",
+      "options": [
+        "إذا كانت ص خاطئة فإن س صحيحة",
+        "إذا كانت ص خاطئة فإن س خاطئة",
+        "إذا كانت ص صحيحة فإن س صحيحة",
+        "إذا كان س خاطئًا فإن ص خاطئة"
+      ],
+      "correctIndex": 1,
+      "explanation": "العكس النقيض للقضية «س ⇒ ص» هو «لا ص ⇒ لا س»، وهو يكافئ القضية الأصلية دائمًا.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-logic-q8",
+      "bank": "tahsili-math",
+      "topic": "المنطق الرياضي والهندسة",
+      "skillId": "tahsili-math-logic",
+      "questionText": "أي عبارة تكافئ «لا (س وص)»؟",
+      "options": [
+        "س خاطئ أو ص خاطئ",
+        "س صحيح وص صحيح",
+        "س خاطئ وص خاطئ",
+        "س صحيح أو ص صحيح"
+      ],
+      "correctIndex": 0,
+      "explanation": "قاعدة دي مورجان: نفي الاجتماع يساوي اجتماع النفي مع تحويل «و» إلى «أو».",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-logic-q9",
+      "bank": "tahsili-math",
+      "topic": "المنطق الرياضي والهندسة",
+      "skillId": "tahsili-math-logic",
+      "questionText": "تقاطع خطان فكان قياس إحدى زوايا التقاطع ٦٥°. ما قياس الزاوية المقابلة لها بالرأس؟",
+      "options": [
+        "١١٥°",
+        "٢٥°",
+        "١٣٠°",
+        "٦٥°"
+      ],
+      "correctIndex": 3,
+      "explanation": "الزوايا المتقابلة بالرأس متساوية، إذن قياسها نفس المعطى.",
+      "difficulty": "أساسي"
+    },
+    {
+      "id": "math-logic-q10",
+      "bank": "tahsili-math",
+      "topic": "المنطق الرياضي والهندسة",
+      "skillId": "tahsili-math-logic",
+      "questionText": "تقاطع خطان فكان قياس إحدى زوايا التقاطع ٤٠°. ما قياس الزاوية المقابلة لها بالرأس؟",
+      "options": [
+        "٥٠°",
+        "٨٠°",
+        "٤٠°",
+        "١٤٠°"
+      ],
+      "correctIndex": 2,
+      "explanation": "الزوايا المتقابلة بالرأس متساوية، إذن قياسها نفس المعطى.",
+      "difficulty": "أساسي"
+    },
+    {
+      "id": "math-logic-q11",
+      "bank": "tahsili-math",
+      "topic": "المنطق الرياضي والهندسة",
+      "skillId": "tahsili-math-logic",
+      "questionText": " حول نقطة ثلاث زوايا متجاورة، قياس اثنتين منها ٧٠° و٤٥°. ما قياس الثالثة؟",
+      "options": [
+        "١١٥°",
+        "٢٤٥°",
+        "٦٥°",
+        "٣٣٥°"
+      ],
+      "correctIndex": 1,
+      "explanation": "مجموع الزوايا حول نقطة ٣٦٠°. نطرح الزاويتين المعطاتين: ٣٦٠ − ٧٠ − ٤٥.",
+      "difficulty": "متقدم"
+    },
+    {
+      "id": "math-logic-q12",
+      "bank": "tahsili-math",
+      "topic": "المنطق الرياضي والهندسة",
+      "skillId": "tahsili-math-logic",
+      "questionText": " حول نقطة ثلاث زوايا متجاورة، قياس اثنتين منها ٥٥° و٦٥°. ما قياس الثالثة؟",
+      "options": [
+        "٢٤٠°",
+        "٦٠°",
+        "٣٧٠°",
+        "١٢٠°"
+      ],
+      "correctIndex": 0,
+      "explanation": "مجموع الزوايا حول نقطة ٣٦٠°. نطرح الزاويتين المعطاتين: ٣٦٠ − ٥٥ − ٦٥.",
+      "difficulty": "متقدم"
+    },
+    {
+      "id": "math-triangles-q1",
+      "bank": "tahsili-math",
+      "topic": "المثلثات والمضلعات",
+      "skillId": "tahsili-math-triangles",
+      "questionText": "في مثلث قياس زاويتين ٥٠° و٦٠°. ما قياس الزاوية الثالثة؟",
+      "options": [
+        "١١٠°",
+        "١٣٠°",
+        "٣٠°",
+        "٧٠°"
+      ],
+      "correctIndex": 3,
+      "explanation": "مجموع زوايا المثلث ١٨٠°. الزاوية الثالثة = ١٨٠ − ٥٠ − ٦٠ = ٧٠.",
+      "difficulty": "أساسي"
+    },
+    {
+      "id": "math-triangles-q2",
+      "bank": "tahsili-math",
+      "topic": "المثلثات والمضلعات",
+      "skillId": "tahsili-math-triangles",
+      "questionText": "في مثلث قياس زاويتين ٧٥° و٤٠°. ما قياس الزاوية الثالثة؟",
+      "options": [
+        "١٠٥°",
+        "٥٠°",
+        "٦٥°",
+        "١١٥°"
+      ],
+      "correctIndex": 2,
+      "explanation": "مجموع زوايا المثلث ١٨٠°. الزاوية الثالثة = ١٨٠ − ٧٥ − ٤٠ = ٦٥.",
+      "difficulty": "أساسي"
+    },
+    {
+      "id": "math-triangles-q3",
+      "bank": "tahsili-math",
+      "topic": "المثلثات والمضلعات",
+      "skillId": "tahsili-math-triangles",
+      "questionText": "مثلث متساوي الساقين قياس زاوية رأسه ٨٠°. ما قياس كل زاوية من زاويتي القاعدة؟",
+      "options": [
+        "٣٣.٣٣°",
+        "٥٠°",
+        "١٠٠°",
+        "٨٠°"
+      ],
+      "correctIndex": 1,
+      "explanation": "زاويتا القاعدة متساويتان. نطرح زاوية الرأس من ١٨٠ ثم نقسم على ٢.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-triangles-q4",
+      "bank": "tahsili-math",
+      "topic": "المثلثات والمضلعات",
+      "skillId": "tahsili-math-triangles",
+      "questionText": "مثلث متساوي الساقين قياس زاوية رأسه ١٠٠°. ما قياس كل زاوية من زاويتي القاعدة؟",
+      "options": [
+        "٤٠°",
+        "٨٠°",
+        "١٠٠°",
+        "٢٦.٦٧°"
+      ],
+      "correctIndex": 0,
+      "explanation": "زاويتا القاعدة متساويتان. نطرح زاوية الرأس من ١٨٠ ثم نقسم على ٢.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-triangles-q5",
+      "bank": "tahsili-math",
+      "topic": "المثلثات والمضلعات",
+      "skillId": "tahsili-math-triangles",
+      "questionText": "قياس الزاوية الخارجية لمثلث يساوي ١٠٠°. إذا كانت إحدى الزوايا الداخلية البعيدة ٤٥°، فما الأخرى؟",
+      "options": [
+        "٤٥°",
+        "٨٠°",
+        "١٠٠°",
+        "٥٥°"
+      ],
+      "correctIndex": 3,
+      "explanation": "الزاوية الخارجية تساوي مجموع الزوايا الداخلية البعيدة عنها: ٤٥ + س = ١٠٠.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-triangles-q6",
+      "bank": "tahsili-math",
+      "topic": "المثلثات والمضلعات",
+      "skillId": "tahsili-math-triangles",
+      "questionText": "قياس الزاوية الخارجية لمثلث يساوي ١١٠°. إذا كانت إحدى الزوايا الداخلية البعيدة ٦٠°، فما الأخرى؟",
+      "options": [
+        "٧٠°",
+        "١١٠°",
+        "٥٠°",
+        "٦٠°"
+      ],
+      "correctIndex": 2,
+      "explanation": "الزاوية الخارجية تساوي مجموع الزوايا الداخلية البعيدة عنها: ٦٠ + س = ١١٠.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-triangles-q7",
+      "bank": "tahsili-math",
+      "topic": "المثلثات والمضلعات",
+      "skillId": "tahsili-math-triangles",
+      "questionText": "ما مجموع زوايا مضلع منتظم له ٥ أضلاع؟",
+      "options": [
+        "٧٢°",
+        "٥٤٠°",
+        "٩٠٠°",
+        "٧٢٠°"
+      ],
+      "correctIndex": 1,
+      "explanation": "مجموع زوايا مضلع من عدد أضلاعه ن هو (ن − ٢) × ١٨٠ = (٥ − ٢) × ١٨٠ = ٥٤٠°.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-triangles-q8",
+      "bank": "tahsili-math",
+      "topic": "المثلثات والمضلعات",
+      "skillId": "tahsili-math-triangles",
+      "questionText": "ما مجموع زوايا مضلع منتظم له ٧ أضلاع؟",
+      "options": [
+        "٩٠٠°",
+        "١٢٦٠°",
+        "١٠٨٠°",
+        "٥١.٤٣°"
+      ],
+      "correctIndex": 0,
+      "explanation": "مجموع زوايا مضلع من عدد أضلاعه ن هو (ن − ٢) × ١٨٠ = (٧ − ٢) × ١٨٠ = ٩٠٠°.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-triangles-q9",
+      "bank": "tahsili-math",
+      "topic": "المثلثات والمضلعات",
+      "skillId": "tahsili-math-triangles",
+      "questionText": "ما قياس الزاوية الداخلية في مضلع منتظم له ٥ أضلاع؟",
+      "options": [
+        "٧٢°",
+        "٥٤٠°",
+        "١١٨°",
+        "١٠٨°"
+      ],
+      "correctIndex": 3,
+      "explanation": "نحسب المجموع (ن − ٢) × ١٨٠ ثم نقسم على عدد الأضلاع: ٥٤٠ ÷ ٥ = ١٠٨°.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-triangles-q10",
+      "bank": "tahsili-math",
+      "topic": "المثلثات والمضلعات",
+      "skillId": "tahsili-math-triangles",
+      "questionText": "ما قياس الزاوية الداخلية في مضلع منتظم له ٦ أضلاع؟",
+      "options": [
+        "٧٢٠°",
+        "١٣٠°",
+        "١٢٠°",
+        "٦٠°"
+      ],
+      "correctIndex": 2,
+      "explanation": "نحسب المجموع (ن − ٢) × ١٨٠ ثم نقسم على عدد الأضلاع: ٧٢٠ ÷ ٦ = ١٢٠°.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-triangles-q11",
+      "bank": "tahsili-math",
+      "topic": "المثلثات والمضلعات",
+      "skillId": "tahsili-math-triangles",
+      "questionText": "ما قياس الزاوية الخارجية لمضلع منتظم له ٥ أضلاع؟",
+      "options": [
+        "٣٦°",
+        "٧٢°",
+        "١٠٨°",
+        "٣٦٠°"
+      ],
+      "correctIndex": 1,
+      "explanation": "مجموع الزوايا الخارجية لمضلع منتظم ٣٦٠°، والزاوية الواحدة = ٣٦٠ ÷ عدد الأضلاع.",
+      "difficulty": "أساسي"
+    },
+    {
+      "id": "math-triangles-q12",
+      "bank": "tahsili-math",
+      "topic": "المثلثات والمضلعات",
+      "skillId": "tahsili-math-triangles",
+      "questionText": "ما قياس الزاوية الخارجية لمضلع منتظم له ٨ أضلاع؟",
+      "options": [
+        "٤٥°",
+        "١٣٥°",
+        "٣٦٠°",
+        "٢٢.٥°"
+      ],
+      "correctIndex": 0,
+      "explanation": "مجموع الزوايا الخارجية لمضلع منتظم ٣٦٠°، والزاوية الواحدة = ٣٦٠ ÷ عدد الأضلاع.",
+      "difficulty": "أساسي"
+    },
+    {
+      "id": "math-triangles-q13",
+      "bank": "tahsili-math",
+      "topic": "المثلثات والمضلعات",
+      "skillId": "tahsili-math-triangles",
+      "questionText": "في مثلث قائم الزاوية قياس إحدى الزوايا الحادة ٣٥°. ما قياس الأخرى؟",
+      "options": [
+        "١٤٥°",
+        "٣٥°",
+        "١٢٥°",
+        "٥٥°"
+      ],
+      "correctIndex": 3,
+      "explanation": "الزاوية القائمة ٩٠°، لذا مجموع الزاويتين الحادتين ٩٠°. ٩٠ − ٣٥.",
+      "difficulty": "أساسي"
+    },
+    {
+      "id": "math-triangles-q14",
+      "bank": "tahsili-math",
+      "topic": "المثلثات والمضلعات",
+      "skillId": "tahsili-math-triangles",
+      "questionText": "في مثلث قائم الزاوية قياس إحدى الزوايا الحادة ٢٠°. ما قياس الأخرى؟",
+      "options": [
+        "٢٠°",
+        "١١٠°",
+        "٧٠°",
+        "١٦٠°"
+      ],
+      "correctIndex": 2,
+      "explanation": "الزاوية القائمة ٩٠°، لذا مجموع الزاويتين الحادتين ٩٠°. ٩٠ − ٢٠.",
+      "difficulty": "أساسي"
+    },
+    {
+      "id": "math-quadrilaterals-q1",
+      "bank": "tahsili-math",
+      "topic": "الأشكال الرباعية والتشابه والتحويلات",
+      "skillId": "tahsili-math-quadrilaterals",
+      "questionText": "في متوازي الأضلاع قياس إحدى الزوايا ٧٠°. ما قياس الزاوية المجاورة لها؟",
+      "options": [
+        "٧٠°",
+        "٢٠°",
+        "١٤٠°",
+        "١١٠°"
+      ],
+      "correctIndex": 3,
+      "explanation": "الزوايا المتجاورة في متوازي الأضلاع متكاملتان بالتجاور، مجموعهما ١٨٠°.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-quadrilaterals-q2",
+      "bank": "tahsili-math",
+      "topic": "الأشكال الرباعية والتشابه والتحويلات",
+      "skillId": "tahsili-math-quadrilaterals",
+      "questionText": "في متوازي الأضلاع قياس إحدى الزوايا ١١٠°. ما قياس الزاوية المجاورة لها؟",
+      "options": [
+        "-٢٠°",
+        "٢٢٠°",
+        "٧٠°",
+        "١١٠°"
+      ],
+      "correctIndex": 2,
+      "explanation": "الزوايا المتجاورة في متوازي الأضلاع متكاملتان بالتجاور، مجموعهما ١٨٠°.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-quadrilaterals-q3",
+      "bank": "tahsili-math",
+      "topic": "الأشكال الرباعية والتشابه والتحويلات",
+      "skillId": "tahsili-math-quadrilaterals",
+      "questionText": "في متوازي الأضلاع قياس إحدى الزوايا ٦٥°. ما قياس الزاوية المقابلة لها؟",
+      "options": [
+        "٣٢.٥°",
+        "٦٥°",
+        "١١٥°",
+        "٢٥°"
+      ],
+      "correctIndex": 1,
+      "explanation": "الزوايا المتقابلة في متوازي الأضلاع متساوية.",
+      "difficulty": "أساسي"
+    },
+    {
+      "id": "math-quadrilaterals-q4",
+      "bank": "tahsili-math",
+      "topic": "الأشكال الرباعية والتشابه والتحويلات",
+      "skillId": "tahsili-math-quadrilaterals",
+      "questionText": "في متوازي الأضلاع قياس إحدى الزوايا ١٢٠°. ما قياس الزاوية المقابلة لها؟",
+      "options": [
+        "١٢٠°",
+        "٦٠°",
+        "-٣٠°",
+        "١٢١"
+      ],
+      "correctIndex": 0,
+      "explanation": "الزوايا المتقابلة في متوازي الأضلاع متساوية.",
+      "difficulty": "أساسي"
+    },
+    {
+      "id": "math-quadrilaterals-q5",
+      "bank": "tahsili-math",
+      "topic": "الأشكال الرباعية والتشابه والتحويلات",
+      "skillId": "tahsili-math-quadrilaterals",
+      "questionText": "مثلثان متشابهان نسبة التشابه بينهما ٢. إذا كان طول ضلع في الصغير ٧ سم، فما طول الضلع المناظر في الكبير؟",
+      "options": [
+        "٣.٥ سم",
+        "٩ سم",
+        "٢٨ سم",
+        "١٤ سم"
+      ],
+      "correctIndex": 3,
+      "explanation": "نضرب طول الضلع في نسبة التشابه: ٧ × ٢ = ١٤ سم.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-quadrilaterals-q6",
+      "bank": "tahsili-math",
+      "topic": "الأشكال الرباعية والتشابه والتحويلات",
+      "skillId": "tahsili-math-quadrilaterals",
+      "questionText": "مثلثان متشابهان نسبة التشابه بينهما ٣. إذا كان طول ضلع في الصغير ٥ سم، فما طول الضلع المناظر في الكبير؟",
+      "options": [
+        "٨ سم",
+        "٤٥ سم",
+        "١٥ سم",
+        "١.٦٧ سم"
+      ],
+      "correctIndex": 2,
+      "explanation": "نضرب طول الضلع في نسبة التشابه: ٥ × ٣ = ١٥ سم.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-quadrilaterals-q7",
+      "bank": "tahsili-math",
+      "topic": "الأشكال الرباعية والتشابه والتحويلات",
+      "skillId": "tahsili-math-quadrilaterals",
+      "questionText": "نسبة أطوال مثلثين متشابهين ٢:١. ما نسبة مساحتيهما؟",
+      "options": [
+        "٣",
+        "٤:١",
+        "٢:١",
+        "٥"
+      ],
+      "correctIndex": 1,
+      "explanation": "نسبة المساحات للمجسمات المتشابهة تساوي مربع نسبة الأطوال.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-quadrilaterals-q8",
+      "bank": "tahsili-math",
+      "topic": "الأشكال الرباعية والتشابه والتحويلات",
+      "skillId": "tahsili-math-quadrilaterals",
+      "questionText": "نسبة أطوال مثلثين متشابهين ٣:١. ما نسبة مساحتيهما؟",
+      "options": [
+        "٩:١",
+        "٣:١",
+        "٦:١",
+        "٥:١"
+      ],
+      "correctIndex": 0,
+      "explanation": "نسبة المساحات للمجسمات المتشابهة تساوي مربع نسبة الأطوال.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-quadrilaterals-q9",
+      "bank": "tahsili-math",
+      "topic": "الأشكال الرباعية والتشابه والتحويلات",
+      "skillId": "tahsili-math-quadrilaterals",
+      "questionText": "انعكست النقطة (٣، -٤) حول محور السينات. ما إحداثيات صورتها؟",
+      "options": [
+        "(-٣، -٤)",
+        "(-٣، ٤)",
+        "(-٤، ٣)",
+        "(٣، ٤)"
+      ],
+      "correctIndex": 3,
+      "explanation": "الانعكاس حول محور السينات يبقي الإحداثي س ويغير إشارة الإحداثي ص.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-quadrilaterals-q10",
+      "bank": "tahsili-math",
+      "topic": "الأشكال الرباعية والتشابه والتحويلات",
+      "skillId": "tahsili-math-quadrilaterals",
+      "questionText": "انعكست النقطة (٥، ٢) حول محور السينات. ما إحداثيات صورتها؟",
+      "options": [
+        "(-٥، -٢)",
+        "(٢، ٥)",
+        "(٥، -٢)",
+        "(-٥، ٢)"
+      ],
+      "correctIndex": 2,
+      "explanation": "الانعكاس حول محور السينات يبقي الإحداثي س ويغير إشارة الإحداثي ص.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-quadrilaterals-q11",
+      "bank": "tahsili-math",
+      "topic": "الأشكال الرباعية والتشابه والتحويلات",
+      "skillId": "tahsili-math-quadrilaterals",
+      "questionText": "أُديرت النقطة (٢، ٣) دورانًا بزاوية ٩٠° عكس عقارب الساعة حول نقطة الأصل. ما صورتها؟",
+      "options": [
+        "(٢، -٣)",
+        "(-٣، ٢)",
+        "(٣، -٢)",
+        "(-٢، -٣)"
+      ],
+      "correctIndex": 1,
+      "explanation": "قاعدة الدوران ٩٠° عكس عقارب الساعة: (س، ص) ← (−ص، س).",
+      "difficulty": "متقدم"
+    },
+    {
+      "id": "math-quadrilaterals-q12",
+      "bank": "tahsili-math",
+      "topic": "الأشكال الرباعية والتشابه والتحويلات",
+      "skillId": "tahsili-math-quadrilaterals",
+      "questionText": "أُديرت النقطة (١، ٤) دورانًا بزاوية ٩٠° عكس عقارب الساعة حول نقطة الأصل. ما صورتها؟",
+      "options": [
+        "(-٤، ١)",
+        "(٤، -١)",
+        "(-١، -٤)",
+        "(١، -٤)"
+      ],
+      "correctIndex": 0,
+      "explanation": "قاعدة الدوران ٩٠° عكس عقارب الساعة: (س، ص) ← (−ص، س).",
+      "difficulty": "متقدم"
+    },
+    {
+      "id": "math-quadrilaterals-q13",
+      "bank": "tahsili-math",
+      "topic": "الأشكال الرباعية والتشابه والتحويلات",
+      "skillId": "tahsili-math-quadrilaterals",
+      "questionText": "قاعدتا شبه منحرف طولهما ٦ سم و١٠ سم. ما طول الخط الموصل لمنتصفي ضلعيه غير المتوازيين؟",
+      "options": [
+        "١٦ سم",
+        "٢ سم",
+        "١٠ سم",
+        "٨ سم"
+      ],
+      "correctIndex": 3,
+      "explanation": "الخط الموصل لمنتصفي الضلعين غير المتوازيين يساوي نصف مجموع القاعدتين.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-quadrilaterals-q14",
+      "bank": "tahsili-math",
+      "topic": "الأشكال الرباعية والتشابه والتحويلات",
+      "skillId": "tahsili-math-quadrilaterals",
+      "questionText": "قاعدتا شبه منحرف طولهما ٨ سم و١٤ سم. ما طول الخط الموصل لمنتصفي ضلعيه غير المتوازيين؟",
+      "options": [
+        "٣ سم",
+        "١٤ سم",
+        "١١ سم",
+        "٢٢ سم"
+      ],
+      "correctIndex": 2,
+      "explanation": "الخط الموصل لمنتصفي الضلعين غير المتوازيين يساوي نصف مجموع القاعدتين.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-circles-q1",
+      "bank": "tahsili-math",
+      "topic": "الدائرة",
+      "skillId": "tahsili-math-circles",
+      "questionText": "نصف قطر دائرة ٧ سم. ما محيطها بدلالة π؟",
+      "options": [
+        "٧π سم",
+        "٤٩π سم",
+        "٢٨π سم",
+        "١٤π سم"
+      ],
+      "correctIndex": 3,
+      "explanation": "محيط الدائرة = ٢πن، أي ٢ × π × ٧ = ١٤π.",
+      "difficulty": "أساسي"
+    },
+    {
+      "id": "math-circles-q2",
+      "bank": "tahsili-math",
+      "topic": "الدائرة",
+      "skillId": "tahsili-math-circles",
+      "questionText": "نصف قطر دائرة ١٤ سم. ما محيطها بدلالة π؟",
+      "options": [
+        "١٩٦π سم",
+        "٥٦π سم",
+        "٢٨π سم",
+        "١٤π سم"
+      ],
+      "correctIndex": 2,
+      "explanation": "محيط الدائرة = ٢πن، أي ٢ × π × ١٤ = ٢٨π.",
+      "difficulty": "أساسي"
+    },
+    {
+      "id": "math-circles-q3",
+      "bank": "tahsili-math",
+      "topic": "الدائرة",
+      "skillId": "tahsili-math-circles",
+      "questionText": "نصف قطر دائرة ٣ سم. ما مساحتها بدلالة π؟",
+      "options": [
+        "٥π سم²",
+        "٩π سم²",
+        "٦π سم²",
+        "٣π سم²"
+      ],
+      "correctIndex": 1,
+      "explanation": "المساحة = πن² = π × ٣² = ٩π.",
+      "difficulty": "أساسي"
+    },
+    {
+      "id": "math-circles-q4",
+      "bank": "tahsili-math",
+      "topic": "الدائرة",
+      "skillId": "tahsili-math-circles",
+      "questionText": "نصف قطر دائرة ٥ سم. ما مساحتها بدلالة π؟",
+      "options": [
+        "٢٥π سم²",
+        "١٠π سم²",
+        "٥π سم²",
+        "٧π سم²"
+      ],
+      "correctIndex": 0,
+      "explanation": "المساحة = πن² = π × ٥² = ٢٥π.",
+      "difficulty": "أساسي"
+    },
+    {
+      "id": "math-circles-q5",
+      "bank": "tahsili-math",
+      "topic": "الدائرة",
+      "skillId": "tahsili-math-circles",
+      "questionText": "محيط دائرة ١٨π سم. ما نصف قطرها؟",
+      "options": [
+        "١٨ سم",
+        "٤.٥ سم",
+        "٨١ سم",
+        "٩ سم"
+      ],
+      "correctIndex": 3,
+      "explanation": "من قانون المحيط ٢πن نحصل على ن = المحيط ÷ ٢π = ١٨ ÷ ٢ = ٩.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-circles-q6",
+      "bank": "tahsili-math",
+      "topic": "الدائرة",
+      "skillId": "tahsili-math-circles",
+      "questionText": "محيط دائرة ٢٤π سم. ما نصف قطرها؟",
+      "options": [
+        "٦ سم",
+        "١٤٤ سم",
+        "١٢ سم",
+        "٢٤ سم"
+      ],
+      "correctIndex": 2,
+      "explanation": "من قانون المحيط ٢πن نحصل على ن = المحيط ÷ ٢π = ٢٤ ÷ ٢ = ١٢.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-circles-q7",
+      "bank": "tahsili-math",
+      "topic": "الدائرة",
+      "skillId": "tahsili-math-circles",
+      "questionText": "في دائرة نصف قطرها ١٨ سم، قياس زاوية مركزية ٦٠°. ما طول القوس المقابل؟",
+      "options": [
+        "٧",
+        "٦π سم",
+        "٣٦π سم",
+        "١٨π سم"
+      ],
+      "correctIndex": 1,
+      "explanation": "طول القوس = (زاوية ÷ ٣٦٠) × محيط الدائرة = (٦٠ ÷ ٣٦٠) × ٣٦π = ٦π.",
+      "difficulty": "متقدم"
+    },
+    {
+      "id": "math-circles-q8",
+      "bank": "tahsili-math",
+      "topic": "الدائرة",
+      "skillId": "tahsili-math-circles",
+      "questionText": "في دائرة نصف قطرها ١٢ سم، قياس زاوية مركزية ٩٠°. ما طول القوس المقابل؟",
+      "options": [
+        "٦π سم",
+        "٢٤π سم",
+        "١٢π سم",
+        "٧"
+      ],
+      "correctIndex": 0,
+      "explanation": "طول القوس = (زاوية ÷ ٣٦٠) × محيط الدائرة = (٩٠ ÷ ٣٦٠) × ٢٤π = ٦π.",
+      "difficulty": "متقدم"
+    },
+    {
+      "id": "math-circles-q9",
+      "bank": "tahsili-math",
+      "topic": "الدائرة",
+      "skillId": "tahsili-math-circles",
+      "questionText": "زاوية مركزية قدرها ٦٠° في دائرة نصف قطرها ٦ سم. ما مساحة القطاع؟",
+      "options": [
+        "٣٦π سم²",
+        "٢π سم²",
+        "١٢π سم²",
+        "٦π سم²"
+      ],
+      "correctIndex": 3,
+      "explanation": "مساحة القطاع = (زاوية ÷ ٣٦٠) × πن² = ٦π سم².",
+      "difficulty": "متقدم"
+    },
+    {
+      "id": "math-circles-q10",
+      "bank": "tahsili-math",
+      "topic": "الدائرة",
+      "skillId": "tahsili-math-circles",
+      "questionText": "زاوية مركزية قدرها ٣٠° في دائرة نصف قطرها ١٢ سم. ما مساحة القطاع؟",
+      "options": [
+        "٢π سم²",
+        "٢٤π سم²",
+        "١٢π سم²",
+        "١٤٤π سم²"
+      ],
+      "correctIndex": 2,
+      "explanation": "مساحة القطاع = (زاوية ÷ ٣٦٠) × πن² = ١٢π سم².",
+      "difficulty": "متقدم"
+    },
+    {
+      "id": "math-circles-q11",
+      "bank": "tahsili-math",
+      "topic": "الدائرة",
+      "skillId": "tahsili-math-circles",
+      "questionText": "قياس زاوية مركزية ١٠٠°. ما قياس الزاوية المحاطة التي تشاهد نفس القوس؟",
+      "options": [
+        "٢٥°",
+        "٥٠°",
+        "١٠٠°",
+        "١٣٠°"
+      ],
+      "correctIndex": 1,
+      "explanation": "الزاوية المحاطة تساوي نصف الزاوية المركزية التي تشاهد نفس القوس.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-circles-q12",
+      "bank": "tahsili-math",
+      "topic": "الدائرة",
+      "skillId": "tahsili-math-circles",
+      "questionText": "قياس زاوية مركزية ١٦٠°. ما قياس الزاوية المحاطة التي تشاهد نفس القوس؟",
+      "options": [
+        "٨٠°",
+        "١٦٠°",
+        "١٠٠°",
+        "٤٠°"
+      ],
+      "correctIndex": 0,
+      "explanation": "الزاوية المحاطة تساوي نصف الزاوية المركزية التي تشاهد نفس القوس.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-circles-q13",
+      "bank": "tahsili-math",
+      "topic": "الدائرة",
+      "skillId": "tahsili-math-circles",
+      "questionText": "مماس يلمس دائرة نصف قطرها ٥ سم عند نقطة التماس. ما الزاوية بين المماس ونصف القطر عند تلك النقطة؟",
+      "options": [
+        "٤٥°",
+        "١٨٠°",
+        "٦٠°",
+        "٩٠°"
+      ],
+      "correctIndex": 3,
+      "explanation": "المماس عمودي على نصف القطر عند نقطة التماس دائمًا.",
+      "difficulty": "أساسي"
+    },
+    {
+      "id": "math-circles-q14",
+      "bank": "tahsili-math",
+      "topic": "الدائرة",
+      "skillId": "tahsili-math-circles",
+      "questionText": "مماس يلمس دائرة نصف قطرها ٨ سم عند نقطة التماس. ما الزاوية بين المماس ونصف القطر عند تلك النقطة؟",
+      "options": [
+        "١٨٠°",
+        "٦٠°",
+        "٩٠°",
+        "٤٥°"
+      ],
+      "correctIndex": 2,
+      "explanation": "المماس عمودي على نصف القطر عند نقطة التماس دائمًا.",
+      "difficulty": "أساسي"
+    },
+    {
+      "id": "math-functions-q1",
+      "bank": "tahsili-math",
+      "topic": "الدوال والمتباينات والمصفوفات",
+      "skillId": "tahsili-math-functions",
+      "questionText": "إذا كانت د(س) = ٢س + ٣، فما قيمة د(٤)؟",
+      "options": [
+        "٨",
+        "١٢",
+        "٩",
+        "١١"
+      ],
+      "correctIndex": 3,
+      "explanation": "نعوّض: د(٤) = ٢ × ٤ + ٣ = ١١.",
+      "difficulty": "أساسي"
+    },
+    {
+      "id": "math-functions-q2",
+      "bank": "tahsili-math",
+      "topic": "الدوال والمتباينات والمصفوفات",
+      "skillId": "tahsili-math-functions",
+      "questionText": "إذا كانت د(س) = ٣س − ٢، فما قيمة د(٥)؟",
+      "options": [
+        "١٤",
+        "١١",
+        "١٣",
+        "١٥"
+      ],
+      "correctIndex": 2,
+      "explanation": "نعوّض: د(٥) = ٣ × ٥ − ٢ = ١٣.",
+      "difficulty": "أساسي"
+    },
+    {
+      "id": "math-functions-q3",
+      "bank": "tahsili-math",
+      "topic": "الدوال والمتباينات والمصفوفات",
+      "skillId": "tahsili-math-functions",
+      "questionText": "حلّ المتباينة: ٢س + ٤ > ١٠",
+      "options": [
+        "س > ٤",
+        "س > ٣",
+        "س < ٣",
+        "س > ٦"
+      ],
+      "correctIndex": 1,
+      "explanation": "نطرح ٤ ثم نقسم على ٢ الموجب فلا يتغير اتجاه المتباينة: س > ٣.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-functions-q4",
+      "bank": "tahsili-math",
+      "topic": "الدوال والمتباينات والمصفوفات",
+      "skillId": "tahsili-math-functions",
+      "questionText": "حلّ المتباينة: ٣س + ١ > ١٣",
+      "options": [
+        "س > ٤",
+        "س < ٤",
+        "س > ١٢",
+        "س > ٥"
+      ],
+      "correctIndex": 0,
+      "explanation": "نطرح ١ ثم نقسم على ٣ الموجب فلا يتغير اتجاه المتباينة: س > ٤.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-functions-q5",
+      "bank": "tahsili-math",
+      "topic": "الدوال والمتباينات والمصفوفات",
+      "skillId": "tahsili-math-functions",
+      "questionText": "ما القيمة المستبعدة من مجال الدالة د(س) = ١ / (س − ٣)؟",
+      "options": [
+        "-٣",
+        "٠",
+        "٤",
+        "٣"
+      ],
+      "correctIndex": 3,
+      "explanation": "المقام لا يساوي صفرًا: س − ٣ ≠ ٠، إذن س ≠ ٣.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-functions-q6",
+      "bank": "tahsili-math",
+      "topic": "الدوال والمتباينات والمصفوفات",
+      "skillId": "tahsili-math-functions",
+      "questionText": "ما القيمة المستبعدة من مجال الدالة د(س) = ١ / (س + ٢)؟",
+      "options": [
+        "٠",
+        "-١",
+        "-٢",
+        "٢"
+      ],
+      "correctIndex": 2,
+      "explanation": "المقام لا يساوي صفرًا: س + ٢ ≠ ٠، إذن س ≠ -٢.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-functions-q7",
+      "bank": "tahsili-math",
+      "topic": "الدوال والمتباينات والمصفوفات",
+      "skillId": "tahsili-math-functions",
+      "questionText": "مصفوفة بصفين: (٣، ٢) في الصف الأول و(٥، ٤) في الصف الثاني. ما محددها؟",
+      "options": [
+        "١٤",
+        "٢",
+        "٢٢",
+        "٧"
+      ],
+      "correctIndex": 1,
+      "explanation": "محدد مصفوفة ٢×٢ = أ×د − ب×ج = ١٢ − ١٠ = ٢.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-functions-q8",
+      "bank": "tahsili-math",
+      "topic": "الدوال والمتباينات والمصفوفات",
+      "skillId": "tahsili-math-functions",
+      "questionText": "مصفوفة بصفين: (٢، ٥) في الصف الأول و(٣، ١) في الصف الثاني. ما محددها؟",
+      "options": [
+        "-١٣",
+        "١٧",
+        "١",
+        "١١"
+      ],
+      "correctIndex": 0,
+      "explanation": "محدد مصفوفة ٢×٢ = أ×د − ب×ج = ٢ − ١٥ = -١٣.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-functions-q9",
+      "bank": "tahsili-math",
+      "topic": "الدوال والمتباينات والمصفوفات",
+      "skillId": "tahsili-math-functions",
+      "questionText": "ما ميل الخط المار بالنقطتين (١، ٢) و(٤، ٨)؟",
+      "options": [
+        "٠.٥",
+        "٦",
+        "٣",
+        "٢"
+      ],
+      "correctIndex": 3,
+      "explanation": "الميل = (ص₂ − ص₁) ÷ (س₂ − س₁) = ٦ ÷ ٣ = ٢.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-functions-q10",
+      "bank": "tahsili-math",
+      "topic": "الدوال والمتباينات والمصفوفات",
+      "skillId": "tahsili-math-functions",
+      "questionText": "ما ميل الخط المار بالنقطتين (٢، ١) و(٦، ٩)؟",
+      "options": [
+        "٨",
+        "٤",
+        "٢",
+        "٠.٥"
+      ],
+      "correctIndex": 2,
+      "explanation": "الميل = (ص₂ − ص₁) ÷ (س₂ − س₁) = ٨ ÷ ٤ = ٢.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-functions-q11",
+      "bank": "tahsili-math",
+      "topic": "الدوال والمتباينات والمصفوفات",
+      "skillId": "tahsili-math-functions",
+      "questionText": "إذا كانت أ = [٣، ٥] و ب = [١، ٢]، فما العنصر الثاني في أ + ب؟",
+      "options": [
+        "٨",
+        "٧",
+        "٤",
+        "٣"
+      ],
+      "correctIndex": 1,
+      "explanation": "جمع المصفوفات يتم عنصرًا بعنصر: العنصر الثاني = ٥ + ٢ = ٧.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-functions-q12",
+      "bank": "tahsili-math",
+      "topic": "الدوال والمتباينات والمصفوفات",
+      "skillId": "tahsili-math-functions",
+      "questionText": "إذا كانت أ = [٤، ٢] و ب = [١، ٢]، فما العنصر الثاني في أ + ب؟",
+      "options": [
+        "٤",
+        "٥",
+        "٠",
+        "٦"
+      ],
+      "correctIndex": 0,
+      "explanation": "جمع المصفوفات يتم عنصرًا بعنصر: العنصر الثاني = ٢ + ٢ = ٤.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-functions-q13",
+      "bank": "tahsili-math",
+      "topic": "الدوال والمتباينات والمصفوفات",
+      "skillId": "tahsili-math-functions",
+      "questionText": "تقطع الدالة د(س) = ٢س + ٥ محور الصادات عند أي نقطة؟",
+      "options": [
+        "(٥، ٠)",
+        "(٠، -٥)",
+        "(٠، ٢)",
+        "(٠، ٥)"
+      ],
+      "correctIndex": 3,
+      "explanation": "عند التقاطع مع محور الصادات نضع س = ٠، فتكون ص = ٥.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-functions-q14",
+      "bank": "tahsili-math",
+      "topic": "الدوال والمتباينات والمصفوفات",
+      "skillId": "tahsili-math-functions",
+      "questionText": "تقطع الدالة د(س) = ٢س − ٣ محور الصادات عند أي نقطة؟",
+      "options": [
+        "(٠، ٣)",
+        "(٠، ٢)",
+        "(٠، -٣)",
+        "(-٣، ٠)"
+      ],
+      "correctIndex": 2,
+      "explanation": "عند التقاطع مع محور الصادات نضع س = ٠، فتكون ص = -٣.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-polynomials-q1",
+      "bank": "tahsili-math",
+      "topic": "كثيرات الحدود ودوالها",
+      "skillId": "tahsili-math-polynomials",
+      "questionText": "درجة كثير حدود مضروب في آخر من الدرجة ٢ والدرجة ٣ تساوي…",
+      "options": [
+        "٣",
+        "٦",
+        "-١",
+        "٥"
+      ],
+      "correctIndex": 3,
+      "explanation": "درجة حاصل الضرب تساوي مجموع درجتي العاملين: ٢ + ٣.",
+      "difficulty": "أساسي"
+    },
+    {
+      "id": "math-polynomials-q2",
+      "bank": "tahsili-math",
+      "topic": "كثيرات الحدود ودوالها",
+      "skillId": "tahsili-math-polynomials",
+      "questionText": "درجة كثير حدود مضروب في آخر من الدرجة ٤ والدرجة ١ تساوي…",
+      "options": [
+        "٣",
+        "٦",
+        "٥",
+        "٤"
+      ],
+      "correctIndex": 2,
+      "explanation": "درجة حاصل الضرب تساوي مجموع درجتي العاملين: ٤ + ١.",
+      "difficulty": "أساسي"
+    },
+    {
+      "id": "math-polynomials-q3",
+      "bank": "tahsili-math",
+      "topic": "كثيرات الحدود ودوالها",
+      "skillId": "tahsili-math-polynomials",
+      "questionText": "عند فتح (س + ٣)(س + ٥)، ما معامل س؟",
+      "options": [
+        "٥",
+        "٨",
+        "١٥",
+        "٣"
+      ],
+      "correctIndex": 1,
+      "explanation": "معامل س في (س + أ)(س + ب) هو أ + ب = ٨.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-polynomials-q4",
+      "bank": "tahsili-math",
+      "topic": "كثيرات الحدود ودوالها",
+      "skillId": "tahsili-math-polynomials",
+      "questionText": "عند فتح (س + ٢)(س + ٧)، ما معامل س؟",
+      "options": [
+        "٩",
+        "١٤",
+        "٢",
+        "٧"
+      ],
+      "correctIndex": 0,
+      "explanation": "معامل س في (س + أ)(س + ب) هو أ + ب = ٩.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-polynomials-q5",
+      "bank": "tahsili-math",
+      "topic": "كثيرات الحدود ودوالها",
+      "skillId": "tahsili-math-polynomials",
+      "questionText": "ما باقي قسمة د(س) = س² + ٢س + ٣ على (س − ٤)؟",
+      "options": [
+        "١١",
+        "-٢٧",
+        "٢٨",
+        "٢٧"
+      ],
+      "correctIndex": 3,
+      "explanation": "نظرية الباقي: الباقي = د(٤) = ٤² + ٢×٤ + ٣ = ٢٧.",
+      "difficulty": "متقدم"
+    },
+    {
+      "id": "math-polynomials-q6",
+      "bank": "tahsili-math",
+      "topic": "كثيرات الحدود ودوالها",
+      "skillId": "tahsili-math-polynomials",
+      "questionText": "ما باقي قسمة د(س) = س² + ٥س + ١ على (س − ٢)؟",
+      "options": [
+        "١١",
+        "-١٥",
+        "١٥",
+        "-٥"
+      ],
+      "correctIndex": 2,
+      "explanation": "نظرية الباقي: الباقي = د(٢) = ٢² + ٥×٢ + ١ = ١٥.",
+      "difficulty": "متقدم"
+    },
+    {
+      "id": "math-polynomials-q7",
+      "bank": "tahsili-math",
+      "topic": "كثيرات الحدود ودوالها",
+      "skillId": "tahsili-math-polynomials",
+      "questionText": "كثير حدود جذوره ٣ و٤ ومعامل السينات فيه ١. ما حدّه الثابت؟",
+      "options": [
+        "١",
+        "١٢",
+        "٧",
+        "-١٢"
+      ],
+      "correctIndex": 1,
+      "explanation": "الحد الثابت يساوي حاصل ضرب الجذور: ٣ × ٤ = ١٢. (معامل س = −(مجموع الجذور)).",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-polynomials-q8",
+      "bank": "tahsili-math",
+      "topic": "كثيرات الحدود ودوالها",
+      "skillId": "tahsili-math-polynomials",
+      "questionText": "كثير حدود جذوره ٢ و-٥ ومعامل السينات فيه ١. ما حدّه الثابت؟",
+      "options": [
+        "-١٠",
+        "-٣",
+        "١٠",
+        "-٧"
+      ],
+      "correctIndex": 0,
+      "explanation": "الحد الثابت يساوي حاصل ضرب الجذور: ٢ × -٥ = -١٠. (معامل س = −(مجموع الجذور)).",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-polynomials-q9",
+      "bank": "tahsili-math",
+      "topic": "كثيرات الحدود ودوالها",
+      "skillId": "tahsili-math-polynomials",
+      "questionText": "إذا كان د(٢) = ٠، فأي عامل من التالي يُقسم د(س)؟",
+      "options": [
+        "(س + ٢)",
+        "(س − ١)",
+        "(س + ١)",
+        "(س − ٢)"
+      ],
+      "correctIndex": 3,
+      "explanation": "نظرية العامل: إذا د(أ) = ٠ فإن (س − أ) عامل في د(س). هنا أ = ٢.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-polynomials-q10",
+      "bank": "tahsili-math",
+      "topic": "كثيرات الحدود ودوالها",
+      "skillId": "tahsili-math-polynomials",
+      "questionText": "إذا كان د(-٣) = ٠، فأي عامل من التالي يُقسم د(س)؟",
+      "options": [
+        "(س − ١)",
+        "(س + ١)",
+        "(س + ٣)",
+        "(س − ٣)"
+      ],
+      "correctIndex": 2,
+      "explanation": "نظرية العامل: إذا د(أ) = ٠ فإن (س − أ) عامل في د(س). هنا أ = -٣.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-polynomials-q11",
+      "bank": "tahsili-math",
+      "topic": "كثيرات الحدود ودوالها",
+      "skillId": "tahsili-math-polynomials",
+      "questionText": "حدّ (س + ٤)(س − ٢) الثابت يساوي…",
+      "options": [
+        "٩",
+        "٨",
+        "٦",
+        "٢"
+      ],
+      "correctIndex": 1,
+      "explanation": "الحد الثابت = حاصل ضرب الحدين الثابتين في العاملين.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-polynomials-q12",
+      "bank": "tahsili-math",
+      "topic": "كثيرات الحدود ودوالها",
+      "skillId": "tahsili-math-polynomials",
+      "questionText": "حدّ (س + ٥)(س − ٣) الثابت يساوي…",
+      "options": [
+        "١٥",
+        "٨",
+        "٢",
+        "٣"
+      ],
+      "correctIndex": 0,
+      "explanation": "الحد الثابت = حاصل ضرب الحدين الثابتين في العاملين.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-polynomials-q13",
+      "bank": "tahsili-math",
+      "topic": "كثيرات الحدود ودوالها",
+      "skillId": "tahsili-math-polynomials",
+      "questionText": "ما معامل أعلى درجة في (٣س² + ١)(س + ٢)؟",
+      "options": [
+        "٢",
+        "٦",
+        "٥",
+        "٣"
+      ],
+      "correctIndex": 3,
+      "explanation": "أعلى درجة ناتجة من ضرب س² بس هي س³، ومعاملها ٣.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-polynomials-q14",
+      "bank": "tahsili-math",
+      "topic": "كثيرات الحدود ودوالها",
+      "skillId": "tahsili-math-polynomials",
+      "questionText": "ما معامل أعلى درجة في (٤س² + ١)(س + ٥)؟",
+      "options": [
+        "٢٠",
+        "٩",
+        "٤",
+        "٥"
+      ],
+      "correctIndex": 2,
+      "explanation": "أعلى درجة ناتجة من ضرب س² بس هي س³، ومعاملها ٤.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-inverse-q1",
+      "bank": "tahsili-math",
+      "topic": "الدوال العكسية والجذرية والنسبية",
+      "skillId": "tahsili-math-inverse",
+      "questionText": "إذا كانت د(س) = ٢س + ٣، فما د⁻¹(س)؟",
+      "options": [
+        "(س + ٣) / ٢",
+        "٢س − ٣",
+        "(س − ٢) / ٣",
+        "(س − ٣) / ٢"
+      ],
+      "correctIndex": 3,
+      "explanation": "نضع ص = ٢س + ٣، نبدّل س وص ثم نحل لصالح ص: ص = (س − ٣) / ٢.",
+      "difficulty": "متقدم"
+    },
+    {
+      "id": "math-inverse-q2",
+      "bank": "tahsili-math",
+      "topic": "الدوال العكسية والجذرية والنسبية",
+      "skillId": "tahsili-math-inverse",
+      "questionText": "إذا كانت د(س) = ٤س + ١، فما د⁻¹(س)؟",
+      "options": [
+        "٤س − ١",
+        "(س − ٤) / ١",
+        "(س − ١) / ٤",
+        "(س + ١) / ٤"
+      ],
+      "correctIndex": 2,
+      "explanation": "نضع ص = ٤س + ١، نبدّل س وص ثم نحل لصالح ص: ص = (س − ١) / ٤.",
+      "difficulty": "متقدم"
+    },
+    {
+      "id": "math-inverse-q3",
+      "bank": "tahsili-math",
+      "topic": "الدوال العكسية والجذرية والنسبية",
+      "skillId": "tahsili-math-inverse",
+      "questionText": "مجال الدالة د(س) = √(س − ٣) هو…",
+      "options": [
+        "كل الأعداد الحقيقية",
+        "س ≥ ٣",
+        "س ≤ ٣",
+        "س ≠ ٣"
+      ],
+      "correctIndex": 1,
+      "explanation": "ما تحت الجذر يجب أن يكون غير سالب: س − ٣ ≥ ٠.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-inverse-q4",
+      "bank": "tahsili-math",
+      "topic": "الدوال العكسية والجذرية والنسبية",
+      "skillId": "tahsili-math-inverse",
+      "questionText": "مجال الدالة د(س) = √(س + ٢) هو…",
+      "options": [
+        "س ≥ -٢",
+        "س ≤ -٢",
+        "س ≠ -٢",
+        "كل الأعداد الحقيقية"
+      ],
+      "correctIndex": 0,
+      "explanation": "ما تحت الجذر يجب أن يكون غير سالب: س + ٢ ≥ ٠.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-inverse-q5",
+      "bank": "tahsili-math",
+      "topic": "الدوال العكسية والجذرية والنسبية",
+      "skillId": "tahsili-math-inverse",
+      "questionText": "إذا كان √(س − ١) = ٥، فما قيمة س؟",
+      "options": [
+        "٢٥",
+        "٦",
+        "١٠",
+        "٢٦"
+      ],
+      "correctIndex": 3,
+      "explanation": "نربّع الطرفين: س − ١ = ٢٥، إذن س = ٢٦.",
+      "difficulty": "أساسي"
+    },
+    {
+      "id": "math-inverse-q6",
+      "bank": "tahsili-math",
+      "topic": "الدوال العكسية والجذرية والنسبية",
+      "skillId": "tahsili-math-inverse",
+      "questionText": "إذا كان √(س − ١) = ٩، فما قيمة س؟",
+      "options": [
+        "١٠",
+        "١٨",
+        "٨٢",
+        "٨١"
+      ],
+      "correctIndex": 2,
+      "explanation": "نربّع الطرفين: س − ١ = ٨١، إذن س = ٨٢.",
+      "difficulty": "أساسي"
+    },
+    {
+      "id": "math-inverse-q7",
+      "bank": "tahsili-math",
+      "topic": "الدوال العكسية والجذرية والنسبية",
+      "skillId": "tahsili-math-inverse",
+      "questionText": "ما القيمة المستبعدة من مجال د(س) = ١ / (س² − ٢س)؟",
+      "options": [
+        "−٢ فقط",
+        "٠ و٢",
+        "٢ فقط",
+        "٠ فقط"
+      ],
+      "correctIndex": 1,
+      "explanation": "نحلل المقام: س(س − ٢) = ٠، إذن س = ٠ أو س = ٢ كلتاهما مستبعدتان.",
+      "difficulty": "متقدم"
+    },
+    {
+      "id": "math-inverse-q8",
+      "bank": "tahsili-math",
+      "topic": "الدوال العكسية والجذرية والنسبية",
+      "skillId": "tahsili-math-inverse",
+      "questionText": "ما القيمة المستبعدة من مجال د(س) = ١ / (س² − -٣س)؟",
+      "options": [
+        "٠ و-٣",
+        "-٣ فقط",
+        "٠ فقط",
+        "−-٣ فقط"
+      ],
+      "correctIndex": 0,
+      "explanation": "نحلل المقام: س(س − -٣) = ٠، إذن س = ٠ أو س = -٣ كلتاهما مستبعدتان.",
+      "difficulty": "متقدم"
+    },
+    {
+      "id": "math-inverse-q9",
+      "bank": "tahsili-math",
+      "topic": "الدوال العكسية والجذرية والنسبية",
+      "skillId": "tahsili-math-inverse",
+      "questionText": "بتبسيط (س² − ٩) / (س − ٣) نحصل على…",
+      "options": [
+        "س − ٣",
+        "س + ٩",
+        "١",
+        "س + ٣"
+      ],
+      "correctIndex": 3,
+      "explanation": "س² − أ² = (س − أ)(س + أ)، فنلغي (س − أ) ويبقى س + أ.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-inverse-q10",
+      "bank": "tahsili-math",
+      "topic": "الدوال العكسية والجذرية والنسبية",
+      "skillId": "tahsili-math-inverse",
+      "questionText": "بتبسيط (س² − ٢٥) / (س − ٥) نحصل على…",
+      "options": [
+        "س + ٢٥",
+        "١",
+        "س + ٥",
+        "س − ٥"
+      ],
+      "correctIndex": 2,
+      "explanation": "س² − أ² = (س − أ)(س + أ)، فنلغي (س − أ) ويبقى س + أ.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-inverse-q11",
+      "bank": "tahsili-math",
+      "topic": "الدوال العكسية والجذرية والنسبية",
+      "skillId": "tahsili-math-inverse",
+      "questionText": "إذا كانت د(س) = ٣س − ٢، فما قيمة د⁻¹(د(٧))؟",
+      "options": [
+        "٢.٣٣",
+        "٧",
+        "١٩",
+        "٩"
+      ],
+      "correctIndex": 1,
+      "explanation": "الدالة العكسية تُرجع أي قيمة إلى أصلها: د⁻¹(د(أ)) = أ.",
+      "difficulty": "أساسي"
+    },
+    {
+      "id": "math-inverse-q12",
+      "bank": "tahsili-math",
+      "topic": "الدوال العكسية والجذرية والنسبية",
+      "skillId": "tahsili-math-inverse",
+      "questionText": "إذا كانت د(س) = ٣س − ٢، فما قيمة د⁻¹(د(١١))؟",
+      "options": [
+        "١١",
+        "٣١",
+        "١٣",
+        "٣.٦٧"
+      ],
+      "correctIndex": 0,
+      "explanation": "الدالة العكسية تُرجع أي قيمة إلى أصلها: د⁻¹(د(أ)) = أ.",
+      "difficulty": "أساسي"
+    },
+    {
+      "id": "math-inverse-q13",
+      "bank": "tahsili-math",
+      "topic": "الدوال العكسية والجذرية والنسبية",
+      "skillId": "tahsili-math-inverse",
+      "questionText": "ما خط التقارب الرأسي للدالة د(س) = ١ / (س − ٤)؟",
+      "options": [
+        "س = −٤",
+        "ص = ٠",
+        "س = ٥",
+        "س = ٤"
+      ],
+      "correctIndex": 3,
+      "explanation": "خط التقارب الرأسي عند قيمة س التي تُصفر المقام: س = ٤.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-inverse-q14",
+      "bank": "tahsili-math",
+      "topic": "الدوال العكسية والجذرية والنسبية",
+      "skillId": "tahsili-math-inverse",
+      "questionText": "ما خط التقارب الرأسي للدالة د(س) = ١ / (س − ٦)؟",
+      "options": [
+        "ص = ٠",
+        "س = ٧",
+        "س = ٦",
+        "س = −٦"
+      ],
+      "correctIndex": 2,
+      "explanation": "خط التقارب الرأسي عند قيمة س التي تُصفر المقام: س = ٦.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-sequences-q1",
+      "bank": "tahsili-math",
+      "topic": "المتتابعات والمتسلسلات",
+      "skillId": "tahsili-math-sequences",
+      "questionText": "متتابعة حسابية حدها الأول ٣ وفرقها ٤. ما حدها العاشر؟",
+      "options": [
+        "٤٣",
+        "١٢",
+        "١٣",
+        "٣٩"
+      ],
+      "correctIndex": 3,
+      "explanation": "الحد النوني = أ + (ن − ١) × ف = ٣ + ٩ × ٤ = ٣٩.",
+      "difficulty": "أساسي"
+    },
+    {
+      "id": "math-sequences-q2",
+      "bank": "tahsili-math",
+      "topic": "المتتابعات والمتسلسلات",
+      "skillId": "tahsili-math-sequences",
+      "questionText": "متتابعة حسابية حدها الأول ٥ وفرقها ٢. ما حدها الثاني عشر؟",
+      "options": [
+        "١٠",
+        "١٧",
+        "٢٧",
+        "٢٩"
+      ],
+      "correctIndex": 2,
+      "explanation": "الحد النوني = أ + (ن − ١) × ف = ٥ + ١١ × ٢ = ٢٧.",
+      "difficulty": "أساسي"
+    },
+    {
+      "id": "math-sequences-q3",
+      "bank": "tahsili-math",
+      "topic": "المتتابعات والمتسلسلات",
+      "skillId": "tahsili-math-sequences",
+      "questionText": "ما مجموع ٨ حدود من متتابعة حسابية أولها ٢ وآخرها ٢٣؟",
+      "options": [
+        "١٨٤",
+        "١٠٠",
+        "٢٠٠",
+        "٢٥"
+      ],
+      "correctIndex": 1,
+      "explanation": "المجموع = ن/2 × (أ + ل) = ٨ ÷ ٢ × (٢ + ٢٣) = ١٠٠.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-sequences-q4",
+      "bank": "tahsili-math",
+      "topic": "المتتابعات والمتسلسلات",
+      "skillId": "tahsili-math-sequences",
+      "questionText": "ما مجموع ٦ حدود من متتابعة حسابية أولها ٤ وآخرها ٢٩؟",
+      "options": [
+        "٩٩",
+        "١٩٨",
+        "٣٣",
+        "١٧٤"
+      ],
+      "correctIndex": 0,
+      "explanation": "المجموع = ن/2 × (أ + ل) = ٦ ÷ ٢ × (٤ + ٢٩) = ٩٩.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-sequences-q5",
+      "bank": "tahsili-math",
+      "topic": "المتتابعات والمتسلسلات",
+      "skillId": "tahsili-math-sequences",
+      "questionText": "متتابعة هندسية حدها الأول ٢ ونسبتها ٣. ما حدها الخامس؟",
+      "options": [
+        "٣٠",
+        "٢٤٣",
+        "١٤",
+        "١٦٢"
+      ],
+      "correctIndex": 3,
+      "explanation": "الحد النوني = أ × ر^(ن − ١) = ٢ × ٣^٤ = ١٦٢.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-sequences-q6",
+      "bank": "tahsili-math",
+      "topic": "المتتابعات والمتسلسلات",
+      "skillId": "tahsili-math-sequences",
+      "questionText": "متتابعة هندسية حدها الأول ٥ ونسبتها ٢. ما حدها السادس؟",
+      "options": [
+        "٦٤",
+        "١٥",
+        "١٦٠",
+        "٦٠"
+      ],
+      "correctIndex": 2,
+      "explanation": "الحد النوني = أ × ر^(ن − ١) = ٥ × ٢^٥ = ١٦٠.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-sequences-q7",
+      "bank": "tahsili-math",
+      "topic": "المتتابعات والمتسلسلات",
+      "skillId": "tahsili-math-sequences",
+      "questionText": "ما مجموع ٥ حدود متتابعة هندسية أولها ٣ ونسبتها ٢؟",
+      "options": [
+        "١٢",
+        "٩٣",
+        "٩٦",
+        "٩٠"
+      ],
+      "correctIndex": 1,
+      "explanation": "المجموع = أ(رⁿ − ١)/(ر − ١) = ٩٣.",
+      "difficulty": "متقدم"
+    },
+    {
+      "id": "math-sequences-q8",
+      "bank": "tahsili-math",
+      "topic": "المتتابعات والمتسلسلات",
+      "skillId": "tahsili-math-sequences",
+      "questionText": "ما مجموع ٤ حدود متتابعة هندسية أولها ٢ ونسبتها ٣؟",
+      "options": [
+        "٨٠",
+        "١٦٢",
+        "٧٨",
+        "٦"
+      ],
+      "correctIndex": 0,
+      "explanation": "المجموع = أ(رⁿ − ١)/(ر − ١) = ٨٠.",
+      "difficulty": "متقدم"
+    },
+    {
+      "id": "math-sequences-q9",
+      "bank": "tahsili-math",
+      "topic": "المتتابعات والمتسلسلات",
+      "skillId": "tahsili-math-sequences",
+      "questionText": "متتابعة حسابية: ٤، ٧، ١٠، … ما فرقها؟",
+      "options": [
+        "٦",
+        "١١",
+        "١.٧٥",
+        "٣"
+      ],
+      "correctIndex": 3,
+      "explanation": "الفرق = أي حد يليه ناقصه: ٧ − ٤ = ٣.",
+      "difficulty": "أساسي"
+    },
+    {
+      "id": "math-sequences-q10",
+      "bank": "tahsili-math",
+      "topic": "المتتابعات والمتسلسلات",
+      "skillId": "tahsili-math-sequences",
+      "questionText": "متتابعة حسابية: ٣، ٩، ١٥، … ما فرقها؟",
+      "options": [
+        "٣",
+        "٧",
+        "٦",
+        "١٢"
+      ],
+      "correctIndex": 2,
+      "explanation": "الفرق = أي حد يليه ناقصه: ٩ − ٣ = ٦.",
+      "difficulty": "أساسي"
+    },
+    {
+      "id": "math-sequences-q11",
+      "bank": "tahsili-math",
+      "topic": "المتتابعات والمتسلسلات",
+      "skillId": "tahsili-math-sequences",
+      "questionText": "متتابعة هندسية: ٢، ٦، ١٨، … ما نسبتها؟",
+      "options": [
+        "٢",
+        "٣",
+        "٤",
+        "٩"
+      ],
+      "correctIndex": 1,
+      "explanation": "النسبة = الحد الثاني ÷ الأول = ٦ ÷ ٢ = ٣.",
+      "difficulty": "أساسي"
+    },
+    {
+      "id": "math-sequences-q12",
+      "bank": "tahsili-math",
+      "topic": "المتتابعات والمتسلسلات",
+      "skillId": "tahsili-math-sequences",
+      "questionText": "متتابعة هندسية: ٥، ١٠، ٢٠، … ما نسبتها؟",
+      "options": [
+        "٢",
+        "٥",
+        "٤",
+        "٣"
+      ],
+      "correctIndex": 0,
+      "explanation": "النسبة = الحد الثاني ÷ الأول = ١٠ ÷ ٥ = ٢.",
+      "difficulty": "أساسي"
+    },
+    {
+      "id": "math-sequences-q13",
+      "bank": "tahsili-math",
+      "topic": "المتتابعات والمتسلسلات",
+      "skillId": "tahsili-math-sequences",
+      "questionText": "ما مجموع متتالية هندسية لا نهائية أولها ٨ ونسبتها ٠.٥؟",
+      "options": [
+        "٨.٥",
+        "١٧",
+        "١٥",
+        "١٦"
+      ],
+      "correctIndex": 3,
+      "explanation": "المجموع اللانهائي = أ/(١ − ر) = ٨ / (١ − ٠.٥) = ١٦.",
+      "difficulty": "متقدم"
+    },
+    {
+      "id": "math-sequences-q14",
+      "bank": "tahsili-math",
+      "topic": "المتتابعات والمتسلسلات",
+      "skillId": "tahsili-math-sequences",
+      "questionText": "ما مجموع متتالية هندسية لا نهائية أولها ١٢ ونسبتها ٠.٣٣؟",
+      "options": [
+        "٣٦",
+        "١٢.٣٣",
+        "١٢ / ٠.٦٧",
+        "٢٤"
+      ],
+      "correctIndex": 2,
+      "explanation": "المجموع اللانهائي = أ/(١ − ر) = ١٢ / (١ − ٠.٣٣) = الصيغة المكتوبة.",
+      "difficulty": "متقدم"
+    },
+    {
+      "id": "math-probability-q1",
+      "bank": "tahsili-math",
+      "topic": "الاحتمالات والإحصاء",
+      "skillId": "tahsili-math-probability",
+      "questionText": "كيس به ٥ كرات حمراء و٣ زرقاء. ما احتمال سحب كرة حمراء عشوائيًا؟",
+      "options": [
+        "٣/٨",
+        "٥/٣",
+        "١/٨",
+        "٥/٨"
+      ],
+      "correctIndex": 3,
+      "explanation": "الاحتمال = عدد الحالات المواتية ÷ عدد كل الحالات = ٥ / ٨.",
+      "difficulty": "أساسي"
+    },
+    {
+      "id": "math-probability-q2",
+      "bank": "tahsili-math",
+      "topic": "الاحتمالات والإحصاء",
+      "skillId": "tahsili-math-probability",
+      "questionText": "كيس به ٧ كرات حمراء و٥ زرقاء. ما احتمال سحب كرة حمراء عشوائيًا؟",
+      "options": [
+        "٧/٥",
+        "١/١٢",
+        "٧/١٢",
+        "٥/١٢"
+      ],
+      "correctIndex": 2,
+      "explanation": "الاحتمال = عدد الحالات المواتية ÷ عدد كل الحالات = ٧ / ١٢.",
+      "difficulty": "أساسي"
+    },
+    {
+      "id": "math-probability-q3",
+      "bank": "tahsili-math",
+      "topic": "الاحتمالات والإحصاء",
+      "skillId": "tahsili-math-probability",
+      "questionText": "عند رمي عملة مرتين، ما احتمال ظهور الصورة مرتين؟",
+      "options": [
+        "١",
+        "١/٤",
+        "١/٢",
+        "١/٣"
+      ],
+      "correctIndex": 1,
+      "explanation": "كل الحالات ٤، والحالة المواتية واحدة، فالاحتمال ١/٤.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-probability-q4",
+      "bank": "tahsili-math",
+      "topic": "الاحتمالات والإحصاء",
+      "skillId": "tahsili-math-probability",
+      "questionText": "عند رمي عملة ثلاث مرات، ما احتمال ظهور الكتابة في المرات الثلاث؟",
+      "options": [
+        "١/٨",
+        "١/٣",
+        "١/٤",
+        "١/٢"
+      ],
+      "correctIndex": 0,
+      "explanation": "عدد الحالات ٢³ = ٨، والحالة المواتية واحدة، فالاحتمال ١/٨.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-probability-q5",
+      "bank": "tahsili-math",
+      "topic": "الاحتمالات والإحصاء",
+      "skillId": "tahsili-math-probability",
+      "questionText": "ما المتوسط الحسابي للقيم: ٤، ٦، ٨، ١٠؟",
+      "options": [
+        "٨",
+        "٦",
+        "٩",
+        "٧"
+      ],
+      "correctIndex": 3,
+      "explanation": "المجموع = ٢٨، نقسم على ٤ فنحصل على ٧.",
+      "difficulty": "أساسي"
+    },
+    {
+      "id": "math-probability-q6",
+      "bank": "tahsili-math",
+      "topic": "الاحتمالات والإحصاء",
+      "skillId": "tahsili-math-probability",
+      "questionText": "ما المتوسط الحسابي للقيم: ٣، ٥، ٧، ٩؟",
+      "options": [
+        "٥",
+        "٨",
+        "٦",
+        "٧"
+      ],
+      "correctIndex": 2,
+      "explanation": "المجموع = ٢٤، نقسم على ٤ فنحصل على ٦.",
+      "difficulty": "أساسي"
+    },
+    {
+      "id": "math-probability-q7",
+      "bank": "tahsili-math",
+      "topic": "الاحتمالات والإحصاء",
+      "skillId": "tahsili-math-probability",
+      "questionText": "ما وسيط القيم: ١٢، ٤، ٩، ٦، ١٥؟",
+      "options": [
+        "١٥",
+        "٩",
+        "٦",
+        "١٢"
+      ],
+      "correctIndex": 1,
+      "explanation": "نرتّب البيانات: ٤، ٦، ٩، ١٢، ١٥، ثم نأخذ العنصر الأوسط وهو ٩.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-probability-q8",
+      "bank": "tahsili-math",
+      "topic": "الاحتمالات والإحصاء",
+      "skillId": "tahsili-math-probability",
+      "questionText": "ما وسيط القيم: ٢٠، ٨، ١٤، ١١، ١٧؟",
+      "options": [
+        "١٤",
+        "١١",
+        "١٧",
+        "٢٠"
+      ],
+      "correctIndex": 0,
+      "explanation": "نرتّب البيانات: ٨، ١١، ١٤، ١٧، ٢٠، ثم نأخذ العنصر الأوسط وهو ١٤.",
+      "difficulty": "متوسط"
+    },
+    {
+      "id": "math-probability-q9",
+      "bank": "tahsili-math",
+      "topic": "الاحتمالات والإحصاء",
+      "skillId": "tahsili-math-probability",
+      "questionText": "ما مدى القيم: ١٤، ٨، ٢٣، ١١، ٥؟",
+      "options": [
+        "٢٣",
+        "٥",
+        "١٩",
+        "١٨"
+      ],
+      "correctIndex": 3,
+      "explanation": "المدى = أكبر قيمة − أصغر قيمة = ٢٣ − ٥.",
+      "difficulty": "أساسي"
+    },
+    {
+      "id": "math-probability-q10",
+      "bank": "tahsili-math",
+      "topic": "الاحتمالات والإحصاء",
+      "skillId": "tahsili-math-probability",
+      "questionText": "ما مدى القيم: ٣٠، ١٨، ٤١، ٢٥، ١٢؟",
+      "options": [
+        "١٢",
+        "٣٦",
+        "٢٩",
+        "٤١"
+      ],
+      "correctIndex": 2,
+      "explanation": "المدى = أكبر قيمة − أصغر قيمة = ٤١ − ١٢.",
+      "difficulty": "أساسي"
+    },
+    {
+      "id": "math-probability-q11",
+      "bank": "tahsili-math",
+      "topic": "الاحتمالات والإحصاء",
+      "skillId": "tahsili-math-probability",
+      "questionText": "بكم طريقة نختار لجنة من ٣ أشخاص من أصل ٥؟",
+      "options": [
+        "٨",
+        "١٠",
+        "٢٠",
+        "٥"
+      ],
+      "correctIndex": 1,
+      "explanation": "الترتيب غير مهم، لذا نستخدم التوافيق: اختيار ٣ من ٥.",
+      "difficulty": "متقدم"
+    },
+    {
+      "id": "math-probability-q12",
+      "bank": "tahsili-math",
+      "topic": "الاحتمالات والإحصاء",
+      "skillId": "tahsili-math-probability",
+      "questionText": "بكم طريقة نختار لجنة من ٢ أشخاص من أصل ٦؟",
+      "options": [
+        "١٥",
+        "٣٠",
+        "٦",
+        "٨"
+      ],
+      "correctIndex": 0,
+      "explanation": "الترتيب غير مهم، لذا نستخدم التوافيق: اختيار ٢ من ٦.",
+      "difficulty": "متقدم"
+    },
+    {
+      "id": "math-probability-q13",
+      "bank": "tahsili-math",
+      "topic": "الاحتمالات والإحصاء",
+      "skillId": "tahsili-math-probability",
+      "questionText": "إذا كان احتمال وقوع حدث ٠.٢٥، فما احتمال عدم وقوعه؟",
+      "options": [
+        "٠.٢٥",
+        "١.٢٥",
+        "٠.١٣",
+        "٠.٧٥"
+      ],
+      "correctIndex": 3,
+      "explanation": "احتمال الحدث ونقيضه مجموعهما ١، إذن النقيض = ١ − ٠.٢٥.",
+      "difficulty": "أساسي"
+    },
+    {
+      "id": "math-probability-q14",
+      "bank": "tahsili-math",
+      "topic": "الاحتمالات والإحصاء",
+      "skillId": "tahsili-math-probability",
+      "questionText": "إذا كان احتمال وقوع حدث ٠.٤، فما احتمال عدم وقوعه؟",
+      "options": [
+        "١.٤",
+        "٠.٢",
+        "٠.٦",
+        "٠.٤"
+      ],
+      "correctIndex": 2,
+      "explanation": "احتمال الحدث ونقيضه مجموعهما ١، إذن النقيض = ١ − ٠.٤.",
+      "difficulty": "أساسي"
+    }
+  ]
+}

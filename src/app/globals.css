@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --paper: 245 243 238;
+  --surface: 250 249 246;
+  --line: 230 226 216;
+  --ink: 30 36 43;
+  --muted: 87 96 106;
+  --brand: 31 78 91;
+  --mastery: 46 125 107;
+  --caution: 217 119 6;
+}
+
+.dark {
+  color-scheme: dark;
+  --paper: 20 23 26;
+  --surface: 30 34 39;
+  --line: 48 53 60;
+  --ink: 230 232 235;
+  --muted: 156 165 175;
+  --brand: 116 194 205;
+  --mastery: 112 197 165;
+  --caution: 240 176 84;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: rgb(var(--paper));
+  color: rgb(var(--ink));
+  transition: background-color 300ms ease, color 300ms ease;
+}
+
+::selection {
+  background-color: rgb(var(--brand) / 0.18);
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@layer components {
+  .card {
+    @apply rounded-3xl border border-line bg-surface shadow-soft;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-paper px-3 py-1.5 text-xs font-medium text-muted transition-colors;
+  }
+
+  .focus-ring {
+    @apply outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-paper;
+  }
+}

@@ -1,0 +1,28 @@
+Act as an expert Senior Frontend Engineer and UI/UX Product Designer specializing in Arabic EdTech SaaS platforms.
+We are building a competitive, production-grade Saudi Qudurat & Tahsili study platform named "رَكْز" (RAKZ).
+
+Strict Technical & Design Requirements for Phase 1:
+1. Tech Stack: Next.js (App Router), TypeScript, Tailwind CSS, and Lucide React icons.
+2. Localization & RTL: 100% Arabic interface with strict Right-to-Left layout (`dir="rtl"` and `lang="ar"`). Mobile-first responsive design featuring a thumb-friendly bottom navigation bar on mobile and a clean top header on desktop.
+3. Eye-Care Color Palette & Typography (CRITICAL for long study sessions - avoid harsh pure white #FFFFFF or pure black #000000):
+   - Font: `IBM Plex Sans Arabic` (weights 400, 500, 600, 700) via `next/font/google`.
+   - Light Mode (Warm Kindle-like Paper): Main background `#F5F3EE`, card surfaces `#FAF9F6`, subtle borders `#E6E2D8`, primary text `#1E242B`, muted text `#57606A`, primary brand accent `#1F4E5B` (Calm Deep Teal), success/mastery `#2E7D6B`, distraction warning `#D97706`.
+   - Include a smooth Dark Mode toggle (Eye-Care Dark: background `#14171A`, cards `#1E2227`, text `#E6E8EB`).
+   - Layout style: Clean Bento Grid with generous whitespace, rounded-2xl cards, and zero flashy gradients.
+4. Structured Curriculum Knowledge Base (`src/data/curriculum.ts`):
+   - Create rich, realistic Saudi Qudurat & Tahsili data divided into 3 tracks:
+     1) الكمي - منهجية المعاصر (Quantitative - Al-Moasser method)
+     2) اللفظي - منهجية إيهاب (Verbal - Ehab method)
+     3) التحصيلي - تجميعات غشام وعبدالكريم (Tahsili - Ghasham & Abdulkareem)
+   - Include at least 3 core skills per track. Each skill object must contain:
+     * `id`, `trackId`, `title`, `description`, `estimatedMinutes`
+     * `summary30s`: "الزبدة في 30 ثانية" (concise rule/shortcut in Arabic)
+     * `qiyasTrap`: "فخ قياس" (common student mistake to avoid in Arabic)
+     * `teacherName`: e.g., "أ. إيهاب عبدالعظيم" or "أ. عماد الجزيري"
+     * `youtubeUrl` & `timestampNote`: real/reference YouTube explanation link with specific timestamp note
+     * `questions`: array of 4 authentic Qiyas-style MCQs (`id`, `questionText`, `options` [4 Arabic choices], `correctIndex`, `explanation` [detailed step-by-step Arabic solution]).
+5. Core Pages for Phase 1:
+   - `/` (Dashboard): Displays Exam Readiness score (%), Focus Battery level, Today's Micro-Mission card, and quick access to the 3 tracks.
+   - `/library` (Smart Library & Tracks): Filterable view of the 3 tracks and their skills. Clicking a skill opens `/library/[skillId]` showing the 30s summary, Qiyas trap, embedded/linked teacher video card, and an interactive Skill Quiz with instant grading, step-by-step explanations, and progress persistence in `localStorage`.
+
+Build the project structure, rich Arabic dataset, and core pages cleanly with zero TypeScript or runtime errors.

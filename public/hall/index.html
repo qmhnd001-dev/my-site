@@ -1,0 +1,743 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><style>[hidden]{display:none!important}body{margin:0}:root{color-scheme:light}</style><title>قاعة نبع</title>
+<meta name="claude:search" content="لعبة محاكاة لقاعة اختبار حاسب بمنظور الشخص الأول: تجلس في مقصورة رمادية أمام شاشة فيها أسئلة القدرات العامة أو التحصيلي (رياضيات وفيزياء)، وبجانبك سبورة LCD حمراء تكتب عليها. فيها صفحة رئيسية وتسجيل دخول وتعليمات وعدّ تنازلي قبل الدخول، وعداد لكل سؤال، وأصوات قاعة حقيقية ومراقب يمر خلفك. واجهة عربية من اليمين تعمل على الجوال.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Aref+Ruqaa:wght@700&display=swap">
+<style>
+/* Layout: lobby screens (home, setup, check-in, rules, countdown, results) sit in a full-page overlay. The room is a real photo of a cubicle; the exam screen and LCD pad are live elements placed over the photo's monitor and desk. Single committed look: teal and cream. */
+:root{
+  --bg:#15181a;
+  --cream:#ece9e1;
+  --paper:#f7f5ef;
+  --ink:#1b2427;
+  --ink-2:#4a5a5e;
+  --teal:#2c6870;
+  --teal-deep:#1c4146;
+  --teal-soft:#d8e6e6;
+  --line:#d3dddd;
+  --alert:#c8412f;
+  --ok:#2f7d4f;
+  --focus:#e0a21f;
+  --font:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;
+  --brand:'Aref Ruqaa','IBM Plex Sans Arabic',serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);direction:rtl;display:grid;place-items:center;overflow-x:hidden}
+button,input{font-family:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+/* ---------- Room ---------- */
+.room{position:relative;width:min(100vw,calc(100dvh*16/9));aspect-ratio:16/9;overflow:hidden;background:#222}
+.world{position:absolute;left:-6%;top:-10.4%;width:112%;height:112%}
+.photo{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.monitor{position:absolute;left:32.7%;top:28.8%;width:34.7%;height:34.8%;overflow:hidden;background:#0c0e0f}
+.screen{position:absolute;left:0;top:0;width:800px;height:450px;transform-origin:0 0;background:var(--paper);display:flex;flex-direction:column;font-size:15px;direction:rtl}
+.gloss{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.1),rgba(255,255,255,0) 38%),radial-gradient(ellipse at 50% 120%,rgba(0,0,0,.18),transparent 60%)}
+.shade{position:absolute;top:0;bottom:0;left:0;width:34%;opacity:0;pointer-events:none;z-index:15;background:linear-gradient(90deg,transparent,rgba(8,10,12,.5) 40%,rgba(8,10,12,.5) 60%,transparent);filter:blur(8px)}
+
+/* screen content (designed at 800 x 450) */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--teal);color:#fff;padding:7px 14px;flex:none}
+.brandrow{display:flex;align-items:baseline;gap:12px;min-width:0}
+.logo{font-family:var(--brand);font-size:30px;line-height:1}
+.exam{font-size:13px;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clock{display:flex;align-items:baseline;gap:8px;background:var(--teal-deep);padding:3px 11px;border-radius:6px;flex:none}
+.clock small{font-size:11px;opacity:.85}
+.clock b{font-size:20px;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.clock.low b{color:#ffb4a8}
+.sub{display:flex;justify-content:space-between;align-items:center;padding:7px 14px 5px;font-size:14px;color:var(--ink-2);flex:none}
+.sub .qt{font-variant-numeric:tabular-nums;font-weight:600;color:var(--teal-deep)}
+.sub.low .qt{color:var(--alert)}
+.meter{height:5px;background:#dde4e4;margin:0 14px;border-radius:99px;overflow:hidden;flex:none}
+.meter i{display:block;height:100%;width:100%;background:var(--teal)}
+.meter.low i{background:var(--alert)}
+.qa{flex:1;min-height:0;overflow:auto;padding:10px 14px}
+.qtext{margin:0 0 12px;font-size:20px;line-height:1.55;font-weight:500;text-wrap:pretty}
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{display:flex;align-items:center;gap:9px;padding:5px 10px;min-height:38px;border:2px solid #cdd8d8;background:#fff;border-radius:7px;font-size:17px;color:var(--ink);text-align:start}
+.opt i{font-style:normal;flex:none;width:25px;height:25px;display:grid;place-items:center;border-radius:50%;border:2px solid #a9bcbc;font-size:14px;color:var(--ink-2)}
+.opt:hover{border-color:#88a9ab}
+.opt.on{border-color:var(--teal);background:var(--teal-soft)}
+.opt.on i{background:var(--teal);border-color:var(--teal);color:#fff}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 14px;border-top:1px solid #dbe3e3;background:#eef2f2;flex:none}
+.tiles{display:flex;gap:4px;flex-wrap:wrap}
+.tile{position:relative;width:21px;height:21px;display:grid;place-items:center;font-size:11px;border-radius:4px;background:#fff;border:1px solid #c8d3d3;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.tile.done{background:var(--teal-soft);border-color:#9bbcbe}
+.tile.cur{border:2px solid var(--teal);color:var(--teal-deep);font-weight:700}
+.tile.flag::after{content:"";position:absolute;top:-3px;right:-3px;width:7px;height:7px;border-radius:50%;background:var(--alert)}
+.acts{display:flex;gap:7px;flex:none}
+.next,.flag{border-radius:7px;padding:6px 16px;font-size:15px;font-weight:600;min-height:34px}
+.next{background:var(--teal);color:#fff;border:0}
+.next:hover{background:var(--teal-deep)}
+.flag{background:#fff;color:var(--ink-2);border:2px solid #c3cfcf}
+.flag.on{border-color:var(--alert);color:var(--alert);background:#fff3f0}
+.done-screen{flex:1;display:grid;place-content:center;text-align:center;gap:8px;color:var(--teal-deep)}
+.done-screen b{font-size:28px}
+.done-screen span{font-size:15px;color:var(--ink-2)}
+
+/* ---------- LCD pad ---------- */
+.padwrap{position:absolute;left:15.2%;top:69%;width:17.7%;aspect-ratio:760/526;transform-origin:0 100%;transform:perspective(900px) rotateX(54deg) rotateZ(-1deg) scale(1);transition:transform .32s cubic-bezier(.2,.7,.2,1);container-type:inline-size;z-index:5}
+.padwrap.up{transform:perspective(900px) rotateX(0deg) rotateZ(0deg) scale(1.45) translateY(4%);z-index:12}
+.padimg{position:absolute;inset:0;width:100%;height:100%;display:block;filter:drop-shadow(0 1.5cqw 1.8cqw rgba(0,0,0,.35));pointer-events:none}
+.lcd{position:absolute;left:12.23%;top:6.75%;width:83.38%;height:86.51%;border-radius:1.2cqw}
+.lcd canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:none;border-radius:inherit}
+.hint{position:absolute;inset:0;display:grid;place-items:center;color:#a9f08c;opacity:.4;font-size:6cqw;pointer-events:none;text-align:center}
+.clr{position:absolute;left:6.32%;top:50.2%;width:9%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:0;background:transparent}
+.clr:hover{background:rgba(255,255,255,.18)}
+.pen{position:absolute;left:0;top:0;width:44cqw;height:2.6cqw;margin-top:-1.3cqw;transform-origin:0 50%;pointer-events:none;opacity:0;border-radius:0 2cqw 2cqw 0;background:linear-gradient(90deg,#0d0d0d 0 7%,#2b2c2e 7% 100%);filter:drop-shadow(.6cqw .8cqw .6cqw rgba(0,0,0,.4));z-index:5}
+.pen.on{opacity:1}
+.restpen{position:absolute;right:-4%;bottom:6%;width:34cqw;height:2.8cqw;background:linear-gradient(90deg,#111 0 8%,#34363a 8% 100%);border-radius:2cqw;transform:rotate(-62deg);transform-origin:100% 50%;filter:drop-shadow(.4cqw .6cqw .5cqw rgba(0,0,0,.35));transition:opacity .2s}
+.padwrap.up .restpen{opacity:0}
+.padtip{position:absolute;left:0;right:0;top:100%;margin-top:1cqw;text-align:center;font-size:5cqw;color:#fff;opacity:.85;text-shadow:0 1px 3px rgba(0,0,0,.7);pointer-events:none;transition:opacity .2s}
+.padwrap.up .padtip{opacity:0}
+
+/* ---------- Floating controls ---------- */
+.snd{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:max(12px,env(safe-area-inset-left,0px));z-index:70;background:rgba(20,26,28,.85);color:#e9f1f1;border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:8px 16px;min-height:40px;font-size:14px}
+.caption{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);transform:translate(-50%,8px);width:max-content;max-width:min(92vw,620px);z-index:40;background:rgba(15,20,22,.9);color:#fff;border-radius:12px;padding:10px 16px;font-size:16px;line-height:1.5;opacity:0;pointer-events:none;transition:opacity .35s,transform .35s;display:flex;gap:10px;align-items:baseline}
+.caption.show{opacity:1;transform:translate(-50%,0)}
+.caption b{flex:none;font-size:12px;background:var(--teal);padding:2px 9px;border-radius:99px}
+
+/* ---------- Lobby ---------- */
+.lobby{position:fixed;inset:0;z-index:60;background:var(--cream);overflow:auto;padding-block:max(18px,env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.lobby.dark{background:#0d1214}
+.wrap{width:min(100%,940px);margin:0 auto;display:flex;flex-direction:column;gap:22px;min-height:100%}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:8px}
+.top .brand{display:flex;align-items:baseline;gap:12px}
+.top .brand .logo{font-size:52px;color:var(--teal)}
+.top .brand span{font-size:14px;color:var(--ink-2)}
+.back{background:transparent;border:2px solid var(--line);color:var(--ink-2);border-radius:10px;padding:8px 16px;font-size:15px;min-height:40px}
+.back:hover{border-color:var(--teal);color:var(--teal-deep)}
+h1.h{margin:0;font-size:clamp(26px,4.4vw,38px);line-height:1.3;color:var(--teal-deep);text-wrap:balance}
+p.lead{margin:6px 0 0;font-size:17px;line-height:1.7;color:var(--ink-2);max-width:60ch}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.xcard{background:var(--teal);color:#fff;border:0;border-radius:16px;padding:22px 22px 20px;text-align:start;display:flex;flex-direction:column;gap:8px;min-height:190px}
+.xcard:hover{background:var(--teal-deep)}
+.xcard .t{font-size:30px;font-weight:700;line-height:1.2}
+.xcard .d{font-size:16px;opacity:.9;line-height:1.6}
+.xcard .meta{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:13px;padding:4px 12px;border-radius:99px;background:rgba(255,255,255,.16);white-space:nowrap}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.panel h2{margin:0 0 10px;font-size:19px;color:var(--teal-deep)}
+.hist{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.hist li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:#fff;border:1px solid var(--line);border-radius:10px;font-size:15px;flex-wrap:wrap}
+.hist b{font-variant-numeric:tabular-nums;color:var(--teal-deep)}
+.hist small{color:var(--ink-2);font-size:13px}
+.empty{margin:0;color:var(--ink-2);font-size:15px;line-height:1.7}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.choice{background:#fff;border:2px solid var(--line);border-radius:14px;padding:16px 18px;text-align:start;color:var(--ink);display:flex;flex-direction:column;gap:6px}
+.choice b{font-size:20px;color:var(--teal-deep)}
+.choice span{font-size:15px;color:var(--ink-2);line-height:1.6}
+.choice:hover{border-color:#88a9ab}
+.choice[aria-checked="true"]{border-color:var(--teal);background:var(--teal-soft)}
+.label{font-size:16px;font-weight:600;color:var(--ink);margin:0 0 8px}
+.summary{margin:0;font-size:16px;color:var(--ink-2);padding:12px 14px;background:var(--paper);border:1px dashed #b5c6c6;border-radius:10px}
+.cta{align-self:stretch;background:var(--teal);color:#fff;border:0;border-radius:12px;padding:14px 20px;font-size:19px;font-weight:700;min-height:54px}
+.cta:hover:not(:disabled){background:var(--teal-deep)}
+.cta:disabled{background:#9fb4b6;cursor:not-allowed}
+.ticket{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.ticket .tbl{background:#fff;border:2px solid var(--ink);border-radius:8px;padding:6px 18px;text-align:center;line-height:1.3}
+.ticket .tbl small{display:block;font-size:13px;color:var(--ink-2)}
+.ticket .tbl b{font-size:34px;font-variant-numeric:tabular-nums}
+.ticket h3{margin:0 0 4px;font-size:20px;color:var(--teal-deep)}
+.ticket p{margin:0;color:var(--ink-2);font-size:15px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field input{font-size:20px;padding:12px 14px;border-radius:10px;border:2px solid var(--line);background:#fff;color:var(--ink);min-height:52px;width:100%}
+.field input:focus{border-color:var(--teal);outline-offset:0}
+.rules{margin:0;padding:0 22px 0 0;display:grid;gap:10px;font-size:17px;line-height:1.7;color:var(--ink)}
+.row2{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.ghost{background:#fff;border:2px solid var(--teal);color:var(--teal-deep);border-radius:10px;padding:10px 18px;font-size:16px;font-weight:600;min-height:46px}
+.ghost:hover{background:var(--teal-soft)}
+.agree{display:flex;gap:10px;align-items:center;font-size:16px}
+.agree input{width:22px;height:22px;accent-color:var(--teal)}
+.cd{min-height:100dvh;display:grid;place-content:center;text-align:center;gap:10px;color:#fff}
+.cd .tb{font-size:22px;opacity:.85}
+.cd .n{font-size:clamp(110px,28vw,220px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.cd .s{font-size:20px;opacity:.8}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.stat small{display:block;font-size:14px;color:var(--ink-2)}
+.stat b{font-size:30px;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;display:inline-block;color:var(--teal-deep)}
+.bars{display:grid;gap:10px}
+.bar-row{display:grid;grid-template-columns:110px 1fr auto;gap:10px;align-items:center;font-size:15px}
+.track{height:10px;background:#dde4e4;border-radius:99px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--teal);border-radius:99px}
+.rev{display:grid;gap:10px}
+.rv{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:10px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:16px;line-height:1.6}
+.rv .n{font-weight:700;color:var(--teal-deep)}
+.pill{font-size:13px;padding:2px 10px;border-radius:99px;white-space:nowrap;font-weight:600}
+.pill.ok{background:#dcf0e3;color:var(--ok)}
+.pill.bad{background:#fbe1dc;color:var(--alert)}
+.pill.none{background:#e7eaea;color:var(--ink-2)}
+.rv small{display:block;color:var(--ink-2);font-size:14px}
+.rv .fl{color:var(--alert);font-size:13px}
+.rv .qq{color:var(--ink-2);font-size:14px;margin-bottom:2px}
+.err{color:var(--alert);font-size:16px;margin:0}
+.hintx{margin:0;font-size:14px;color:var(--ink-2);line-height:1.6}
+.mail{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.mail .mh{padding:10px 14px;background:#f1f5f5;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink-2);display:grid;gap:2px}
+.mail .mh b{color:var(--ink);font-size:16px}
+.mail .mb{padding:14px 16px;font-size:16px;line-height:1.8}
+.mail .mb ul{margin:6px 0;padding:0 20px 0 0}
+.note{margin:10px 0 0;font-size:14px;color:var(--ink-2)}
+
+/* ---------- Phones and tall windows ---------- */
+@media (max-width:860px),(max-aspect-ratio:1/1){
+  body{display:block;height:auto;min-height:100dvh}
+  .room{width:100%;aspect-ratio:auto;min-height:100dvh;display:flex;flex-direction:column;align-items:center;gap:22px;overflow:hidden;padding-block:120px 90px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .world{display:contents}
+  .photo{position:absolute;inset:0;object-position:50% 30%}
+  .monitor{position:relative;left:auto;top:auto;width:100%;height:auto;overflow:visible;background:#1b1e21;border-radius:14px;padding:10px;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+  .screen{position:relative;width:100%!important;height:auto!important;min-height:520px;transform:none!important;border-radius:6px;overflow:hidden}
+  .gloss{display:none}
+  .padwrap{position:relative;left:auto;top:auto;width:min(100%,430px);transform:none!important;margin-bottom:0}
+  .padwrap.up,.padwrap{transform:none}
+  .restpen,.padtip{display:none}
+  .qtext{font-size:19px}
+  .opts{grid-template-columns:1fr}
+  .opt{min-height:46px;font-size:17px}
+  .next,.flag{min-height:44px}
+  .shade{width:60%}
+  .cards,.choices{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr 1fr}
+  .stat b{font-size:22px}
+  .bar-row{grid-template-columns:90px 1fr auto}
+  .xcard{min-height:150px}
+}
+@media (prefers-reduced-motion:reduce){.padwrap{transition:none}.caption{transition:none}}
+</style>
+
+<div id="root" lang="ar" dir="rtl">
+  <div class="room" id="room">
+    <div class="world" id="world">
+      <img class="photo" src="assets/room.jpg" alt="">
+      <div class="monitor" id="monitor" aria-label="شاشة الاختبار">
+        <div class="screen" id="screen"></div>
+        <div class="gloss"></div>
+      </div>
+      <div class="padwrap" id="padwrap" aria-label="سبورة LCD للحل">
+        <img class="padimg" src="assets/pad.webp" alt="">
+        <div class="lcd" id="lcd">
+          <canvas id="cv" aria-label="مساحة الكتابة على السبورة"></canvas>
+          <div class="hint" id="hint">اكتب حلّك هنا</div>
+          <div class="pen" id="pen"></div>
+        </div>
+        <button class="clr" id="clr" type="button" aria-label="مسح السبورة"></button>
+        <div class="restpen"></div>
+        <div class="padtip">مرّر على السبورة لتكبيرها</div>
+      </div>
+    </div>
+    <div class="shade" id="shade"></div>
+  </div>
+
+  <button class="snd" id="snd" type="button" aria-pressed="true">الصوت: يعمل</button>
+  <div class="caption" id="cap" role="status" aria-live="polite"><b>المراقب</b><span id="capTxt"></span></div>
+  <div class="lobby" id="lobby"><div class="wrap" id="lobbyBody"><p class="empty">جارٍ تحميل الأسئلة…</p></div></div>
+</div>
+
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const L = ['أ','ب','ج','د'];
+const TABLE = 14;
+/* Paste the published Apps Script web-app URL here to turn on result emails. Empty keeps the email panel as a preview only. */
+const MAIL_ENDPOINT = '';
+const EXAMS = [
+  {id:'qudrat', title:'القدرات العامة', desc:'كمي ولفظي، بنفس إيقاع الاختبار على الحاسب.', banks:['qudrat']},
+  {id:'tahsili', title:'التحصيلي', desc:'المسار العلمي: اختر مادة الرياضيات أو الفيزياء.', banks:['tahsili-math','tahsili-physics']}
+];
+const BANKS = {};
+const S = {email:'', last:null, phase:'lobby', exam:null, bankId:null, mode:'full', name:'', bank:null, Q:[], i:0, ans:[], flags:[], timedOut:[], spent:[], sound:true, qEnd:0, tEnd:0, t0:0, per:75, total:0, w5:false, w1:false, busy:false, strokesOk:true};
+const T = {};
+let tickId = null, el = {};
+
+/* ---------- storage (best effort) ---------- */
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+S.name = store.get('nabaa-name', '');
+
+/* ---------- formatting ---------- */
+const fmt = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+const longTime = s => { const m = Math.floor(s / 60), r = s % 60; return (m ? m + ' دقيقة' : '') + (m && r ? ' و' : '') + (r ? r + ' ثانية' : ''); };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- audio ---------- */
+const AC = window.AudioContext || window.webkitAudioContext;
+const FILES = ['room','key1','key2','key3','key4','cough1','cough2','cough3','paper1','paper2','paper3','chair','steps','tap','p1','p2','p3','p4','p5','p6','p7'];
+let actx = null, master = null, loading = null, ambient = null;
+const bufs = {};
+function initAudio(){
+  if (!AC) return Promise.resolve();
+  try {
+    if (!actx) { actx = new AC(); master = actx.createGain(); master.gain.value = S.sound ? 1 : 0; master.connect(actx.destination); }
+    if (actx.state === 'suspended') actx.resume().catch(() => {});
+  } catch(e){ return Promise.resolve(); }
+  if (!loading) loading = Promise.all(FILES.map(n =>
+    fetch('sounds/' + n + '.mp3').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); })
+      .then(b => new Promise((res, rej) => actx.decodeAudioData(b, res, rej)))
+      .then(buf => { bufs[n] = buf; }).catch(() => {})));
+  return loading;
+}
+function play(n, o = {}){
+  const b = bufs[n];
+  if (!b || !actx || !S.sound) return null;
+  const rate = o.rate || 1;
+  const len = Math.min(o.dur || b.duration, b.duration);
+  const off = o.offset != null ? o.offset : (o.rand ? Math.random() * Math.max(0, b.duration - len) : 0);
+  const real = len / rate, t = actx.currentTime + (o.delay || 0);
+  const fade = Math.min(o.fade != null ? o.fade : .03, real / 3), gv = o.gain != null ? o.gain : 1;
+  const src = actx.createBufferSource(); src.buffer = b; src.playbackRate.value = rate;
+  const g = actx.createGain();
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(gv, t + fade);
+  g.gain.setValueAtTime(gv, t + real - fade); g.gain.linearRampToValueAtTime(0, t + real);
+  src.connect(g);
+  if (actx.createStereoPanner) {
+    const p = actx.createStereoPanner(); p.pan.setValueAtTime(o.pan || 0, t);
+    if (o.pan2 != null) p.pan.linearRampToValueAtTime(o.pan2, t + real);
+    g.connect(p); p.connect(master);
+  } else g.connect(master);
+  src.start(t, off, len);
+  return src;
+}
+const pm = () => (Math.random() < .5 ? -1 : 1) * (.4 + Math.random() * .5);
+function startAmbient(){
+  if (!actx || !bufs.room || ambient) return;
+  const src = actx.createBufferSource(); src.buffer = bufs.room; src.loop = true;
+  const g = actx.createGain(); g.gain.value = .55; src.connect(g); g.connect(master);
+  src.start(0, Math.random() * 30); ambient = src;
+}
+function stopAmbient(){ if (ambient) { try { ambient.stop(); } catch(e){} ambient = null; } }
+const tap = (gain = .5) => play('tap', {gain, fade: .005});
+
+function typing(){
+  if (S.phase !== 'run' && S.phase !== 'practice') return;
+  play('key' + (1 + Math.floor(Math.random() * 4)), {dur: 2.5 + Math.random() * 3.5, rand: true, gain: .3 + Math.random() * .2, pan: pm(), fade: .25});
+  T.typing = setTimeout(typing, 3500 + Math.random() * 5500);
+}
+function rare(){
+  if (S.phase !== 'run' && S.phase !== 'practice') return;
+  const r = Math.random();
+  if (r < .4) play('cough' + (1 + Math.floor(Math.random() * 3)), {gain:.8, pan:pm(), rate:.95 + Math.random() * .1});
+  else if (r < .7) play('paper' + (1 + Math.floor(Math.random() * 3)), {gain:.7, pan:pm(), rate:.95 + Math.random() * .1});
+  else play('chair', {dur: 1.4 + Math.random() * 1.8, rand: true, gain:.55, pan:pm(), fade:.2});
+  T.rare = setTimeout(rare, 10000 + Math.random() * 14000);
+}
+
+/* ---------- proctor ---------- */
+const LINES = {
+  p1:'بسم الله، يمكنكم البدء الآن.',
+  p2:'تبقّت خمس دقائق على نهاية الاختبار.',
+  p3:'تبقّت دقيقة واحدة.',
+  p4:'انتهى الوقت، ارفعوا أيديكم عن لوحة المفاتيح.',
+  p5:'النظر في شاشتك فقط، من فضلك.',
+  p6:'الهدوء من فضلكم.',
+  p7:'تأكد أن جوالك مغلق.'
+};
+const cap = $('#cap'), capTxt = $('#capTxt');
+function say(id){
+  capTxt.textContent = LINES[id]; cap.classList.add('show');
+  clearTimeout(T.cap); T.cap = setTimeout(() => cap.classList.remove('show'), 5200);
+  play(id, {gain:1, pan:(Math.random() - .5) * .5, fade:.01});
+}
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function walk(){
+  if (S.phase !== 'run') return;
+  if (S.busy) { T.walk = setTimeout(walk, 8000); return; }
+  S.busy = true;
+  const dir = Math.random() < .5 ? 1 : -1, dur = 7.5;
+  play('steps', {dur, rand: true, gain:.95, pan:-.85 * dir, pan2:.85 * dir, fade:.8});
+  const sh = $('#shade');
+  const kf = reduce ? [{opacity:0},{opacity:.7},{opacity:0}]
+    : (dir === 1 ? [{transform:'translateX(-110%)',opacity:0},{opacity:1,offset:.15},{opacity:1,offset:.85},{transform:'translateX(300%)',opacity:0}]
+                 : [{transform:'translateX(300%)',opacity:0},{opacity:1,offset:.15},{opacity:1,offset:.85},{transform:'translateX(-110%)',opacity:0}]);
+  try { sh.animate(kf, {duration:dur * 1000, easing:'linear'}); } catch(e){}
+  if (Math.random() < .75) setTimeout(() => { if (S.phase === 'run') say(['p5','p6','p7'][Math.floor(Math.random() * 3)]); }, dur * 450);
+  setTimeout(() => { S.busy = false; }, dur * 1000 + 300);
+  T.walk = setTimeout(walk, 42000 + Math.random() * 36000);
+}
+function stopEvents(){ ['typing','walk','rare','cap'].forEach(k => clearTimeout(T[k])); }
+
+/* ---------- data ---------- */
+async function loadBank(id){
+  if (BANKS[id]) return BANKS[id];
+  const r = await fetch('data/' + id + '.json');
+  if (!r.ok) throw new Error('bank ' + id);
+  return (BANKS[id] = await r.json());
+}
+
+/* ---------- lobby screens ---------- */
+const lobby = $('#lobby'), body = $('#lobbyBody');
+function topbar(back){
+  return '<div class="top"><div class="brand"><span class="logo">نبع</span><span>قاعة الاختبار</span></div>' + (back ? '<button class="back" type="button" data-act="' + back + '">رجوع</button>' : '') + '</div>';
+}
+function showLobby(html, dark){
+  lobby.hidden = false; lobby.classList.toggle('dark', !!dark);
+  body.innerHTML = html; lobby.scrollTop = 0;
+}
+function histList(){ return store.get('nabaa-hist', []); }
+function bestOf(key){ return histList().filter(h => h.key === key).reduce((m, h) => Math.max(m, h.pct), -1); }
+
+function viewHome(){
+  S.phase = 'lobby';
+  const hist = histList().slice(0, 5);
+  const cards = EXAMS.map(e => {
+    const bs = e.banks.map(b => BANKS[b]).filter(Boolean);
+    const chips = e.id === 'qudrat'
+      ? '<span class="chip">' + bs[0].questions.length + ' أسئلة</span><span class="chip">' + bs[0].per + ' ثانية لكل سؤال</span>'
+      : '<span class="chip">الرياضيات</span><span class="chip">الفيزياء</span><span class="chip">' + bs[0].per + ' ثانية لكل سؤال</span>';
+    return '<button class="xcard" type="button" data-act="pick" data-exam="' + e.id + '"><span class="t">' + e.title + '</span><span class="d">' + e.desc + '</span><span class="meta">' + chips + '</span></button>';
+  }).join('');
+  const list = hist.length
+    ? '<ul class="hist">' + hist.map(h => '<li><span>' + esc(h.title) + ' <small>· ' + (h.mode === 'full' ? 'محاكاة كاملة' : 'تدريب') + '</small></span><span><b>' + h.score + ' / ' + h.total + '</b> <small>' + new Date(h.ts).toLocaleDateString('ar-SA') + '</small></span></li>').join('') + '</ul>'
+    : '<p class="empty">لم تدخل أي اختبار بعد. ابدأ بمحاكاة كاملة لتعرف مستواك، وستظهر هنا نتائجك.</p>';
+  showLobby(topbar() +
+    '<div><h1 class="h">اجلس في مقصورتك وجرّب الاختبار قبل يومه</h1><p class="lead">قاعة اختبار حاسب بأصواتها ومراقبها وعدّادها. اختر الاختبار الذي تريد التدرّب عليه.</p></div>' +
+    '<div class="cards">' + cards + '</div>' +
+    '<section class="panel"><h2>آخر محاولاتك</h2>' + list + '</section>');
+}
+
+function viewSetup(){
+  const e = S.exam, multi = e.banks.length > 1;
+  if (!S.bankId) S.bankId = e.banks[0];
+  const b = BANKS[S.bankId], n = b.questions.length, total = n * b.per;
+  const subj = multi ? '<div><p class="label">المادة</p><div class="choices" role="radiogroup" aria-label="المادة">' +
+    e.banks.map(id => '<button class="choice" type="button" role="radio" aria-checked="' + (id === S.bankId) + '" data-act="bank" data-id="' + id + '"><b>' + BANKS[id].title.replace('التحصيلي: ', '') + '</b><span>' + BANKS[id].questions.length + ' سؤالاً، المسار العلمي</span></button>').join('') + '</div></div>' : '';
+  showLobby(topbar('home') +
+    '<div><h1 class="h">' + e.title + '</h1><p class="lead">اختر طريقة الدخول إلى القاعة.</p></div>' + subj +
+    '<div><p class="label">الوضع</p><div class="choices" role="radiogroup" aria-label="الوضع">' +
+    '<button class="choice" type="button" role="radio" aria-checked="' + (S.mode === 'full') + '" data-act="mode" data-mode="full"><b>محاكاة كاملة</b><span>مؤقت لكل سؤال ومؤقت للاختبار كله، ومراقب يمر خلفك، وأصوات القاعة.</span></button>' +
+    '<button class="choice" type="button" role="radio" aria-checked="' + (S.mode === 'practice') + '" data-act="mode" data-mode="practice"><b>تدريب</b><span>بدون ضغط وقت ولا مراقب. تبقى أصوات القاعة والسبورة، وتراجع إجاباتك في النهاية.</span></button></div></div>' +
+    '<p class="summary">' + n + ' سؤالاً' + (S.mode === 'full' ? ' · ' + b.per + ' ثانية لكل سؤال · ' + longTime(total) + ' للاختبار كاملاً' : ' · بدون حد للوقت') + '</p>' +
+    '<button class="cta" type="button" data-act="checkin">متابعة</button>');
+}
+
+function viewCheckin(){
+  const b = BANKS[S.bankId];
+  showLobby(topbar('setup') +
+    '<div><h1 class="h">تسجيل الدخول</h1><p class="lead">اكتب اسمك كما تريد أن يظهر في نتيجتك.</p></div>' +
+    '<div class="ticket"><div><h3>' + b.title + '</h3><p>' + (S.mode === 'full' ? 'محاكاة كاملة' : 'تدريب') + ' · ' + b.questions.length + ' سؤالاً</p></div><div class="tbl"><small>الطاولة</small><b>' + TABLE + '</b></div></div>' +
+    '<div class="field"><label class="label" for="nm">اسم المترشح</label><input id="nm" type="text" maxlength="30" autocomplete="off" value="' + esc(S.name) + '" placeholder="الاسم"></div>' +
+    '<p class="err" id="nmErr" hidden>اكتب اسمك للمتابعة.</p>' +
+    '<div class="field"><label class="label" for="em">البريد الإلكتروني (اختياري)</label><input id="em" type="email" inputmode="email" dir="ltr" autocomplete="off" maxlength="80" value="' + esc(S.email) + '" placeholder="name@example.com" style="text-align:start"><p class="hintx">لإرسال ملخص نتيجتك إليك بعد الاختبار. لن يُستخدم لشيء آخر.</p></div>' +
+    '<p class="err" id="emErr" hidden>اكتب بريداً صحيحاً أو اتركه فارغاً.</p>' +
+    '<button class="cta" type="button" data-act="rules">تسجيل الدخول</button>');
+  const nm = $('#nm'); setTimeout(() => nm && nm.focus(), 50);
+  nm.addEventListener('keydown', ev => { if (ev.key === 'Enter') toRules(); });
+}
+function toRules(){
+  const nm = $('#nm'), v = nm.value.trim();
+  if (!v) { $('#nmErr').hidden = false; nm.focus(); return; }
+  const em = ($('#em').value || '').trim();
+  if (em && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { $('#emErr').hidden = false; $('#em').focus(); return; }
+  S.name = v; S.email = em; store.set('nabaa-name', v); viewRules();
+}
+
+let soundTested = false;
+function viewRules(){
+  const full = S.mode === 'full', b = BANKS[S.bankId], total = b.questions.length * b.per;
+  const rules = full ? [
+    'مدة الاختبار ' + longTime(total) + '، ولكل سؤال ' + b.per + ' ثانية ثم تنتقل الشاشة تلقائياً للسؤال التالي.',
+    'لا تستطيع الرجوع إلى سؤال انتهى وقته، فاختر إجابتك قبل انتهاء العدّاد.',
+    'يمكنك تعليم السؤال «للمراجعة» ليظهر في نتيجتك.',
+    'استخدم السبورة الحمراء بجانب لوحة المفاتيح للحل، وتُمسح عند الانتقال لسؤال جديد.',
+    'سيمرّ المراقب خلفك بين وقت وآخر. استمر في عملك ولا تلتفت.',
+    'يمكنك اختيار الإجابة بالأرقام من 1 إلى 4، والانتقال للتالي بمفتاح Enter.'
+  ] : [
+    'لا يوجد حد للوقت، فخذ راحتك في كل سؤال.',
+    'استخدم السبورة الحمراء بجانب لوحة المفاتيح للحل.',
+    'يمكنك تعليم السؤال «للمراجعة».',
+    'اضغط «إنهاء الاختبار» في آخر سؤال لترى نتيجتك وشرح كل إجابة.'
+  ];
+  showLobby(topbar('checkin') +
+    '<div><h1 class="h">تعليمات الاختبار</h1><p class="lead">أهلاً ' + esc(S.name) + '، اقرأ التعليمات قبل أن تدخل القاعة.</p></div>' +
+    '<section class="panel"><ol class="rules">' + rules.map(r => '<li>' + r + '</li>').join('') + '</ol></section>' +
+    '<section class="panel"><h2>تأكد من الصوت</h2><p class="empty">شغّل الصوت وارفع مستواه قليلاً. صوت المراقب وأجواء القاعة جزء من التجربة.</p><div class="row2" style="margin-top:12px"><button class="ghost" type="button" data-act="soundtest">اختبار الصوت</button><span class="empty" id="stMsg"></span></div></section>' +
+    '<label class="agree"><input type="checkbox" id="agree"> قرأت التعليمات وأنا جاهز</label>' +
+    '<button class="cta" type="button" id="enter" data-act="enter" disabled>ادخل القاعة</button>');
+  const ag = $('#agree'), en = $('#enter');
+  ag.addEventListener('change', () => { en.disabled = !ag.checked; });
+}
+
+async function countdown(){
+  S.phase = 'cd';
+  showLobby('<div class="cd" role="status" aria-live="polite"><div class="tb">الطاولة ' + TABLE + '</div><div class="n" id="cdn">…</div><div class="s">يجري تجهيز القاعة</div></div>', true);
+  await Promise.race([initAudio(), new Promise(r => setTimeout(r, 9000))]);
+  for (let k = 5; k >= 1; k--) {
+    $('#cdn').textContent = k; $('.cd .s').textContent = k === 1 ? 'بسم الله' : 'اجلس في مقعدك';
+    if (k === 5) startAmbient();
+    await new Promise(r => setTimeout(r, 1000));
+  }
+  lobby.hidden = true;
+  startExam();
+}
+
+function viewResults(reason){
+  const Q = S.Q, n = Q.length, b = S.bank;
+  const score = Q.reduce((c, q, i) => c + (S.ans[i] === q.a ? 1 : 0), 0);
+  const used = Math.min(S.total || 1e9, Math.round((Date.now() - S.t0) / 1000));
+  const pct = Math.round(score / n * 100);
+  const hist = histList(); hist.unshift({key:S.bankId, title:b.title, score, total:n, pct, ts:Date.now(), mode:S.mode});
+  store.set('nabaa-hist', hist.slice(0, 30));
+  const best = Math.max(...hist.filter(h => h.key === S.bankId).map(h => h.pct));
+  const verdict = pct >= 90 ? 'مستوى ممتاز، حافظ على هذا الإيقاع.' : pct >= 70 ? 'مستوى جيد جداً، راجع أخطاءك وستتحسن.' : pct >= 50 ? 'مستوى متوسط، التدريب على السرعة سيرفعه.' : 'تحتاج مراجعة القواعد ثم إعادة المحاولة.';
+  const secs = {}; Q.forEach((q, i) => { const s = secs[q.sec] || (secs[q.sec] = {c:0, n:0}); s.n++; if (S.ans[i] === q.a) s.c++; });
+  const st = i => S.ans[i] == null ? {k:'none', t:S.timedOut[i] ? 'انتهى الوقت' : 'بلا إجابة'} : (S.ans[i] === Q[i].a ? {k:'ok', t:'صحيحة'} : {k:'bad', t:'خاطئة'});
+  const weak = Object.keys(secs).filter(k => secs[k].c / secs[k].n < .6);
+  S.last = {name:S.name, email:S.email, exam:b.title, mode:S.mode, score, total:n, pct, weak, secs:Object.keys(secs).map(k => ({sec:k, c:secs[k].c, n:secs[k].n})), seconds:used, ts:Date.now()};
+  const mailPanel = '<section class="panel"><h2>ملخص النتيجة على بريدك</h2>' +
+    '<div class="mail"><div class="mh"><span>إلى: ' + (S.email ? esc(S.email) : 'بريدك (لم تكتبه عند تسجيل الدخول)') + '</span><b>نتيجتك في ' + esc(b.title) + ': ' + score + ' من ' + n + '</b></div>' +
+    '<div class="mb">مرحباً ' + esc(S.name) + '،<br>حصلت على <b>' + score + ' من ' + n + '</b> (' + pct + '%) في ' + esc(b.title) + '.' +
+    (weak.length ? '<br>المواضيع التي تحتاج مراجعة:<ul>' + weak.map(k => '<li>' + k + '</li>').join('') + '</ul>' : '<br>لا توجد مواضيع ضعيفة في هذه المحاولة، أحسنت.') +
+    'التوصية: أعد الاختبار بعد مراجعة الأسئلة التي أخطأت فيها.<br>نبع · قاعة الاختبار</div></div>' +
+    '<div class="row2" style="margin-top:12px"><button class="ghost" type="button" id="mailBtn" data-act="sendmail"' + (MAIL_ENDPOINT && S.email ? '' : ' disabled') + '>إرسال الملخص إلى بريدي</button></div>' +
+    '<p class="note" id="mailNote">' + (MAIL_ENDPOINT ? (S.email ? 'سيُرسل الملخص إلى البريد الذي كتبته.' : 'اكتب بريدك عند تسجيل الدخول في المحاولة القادمة لتستلم الملخص.') : 'الإرسال غير مفعّل في هذه النسخة. هذا شكل الرسالة التي ستصلك عند تفعيله.') + '</p></section>';
+  showLobby(topbar() +
+    '<div><h1 class="h">' + (reason === 'time' ? 'انتهى وقت الاختبار. ' : '') + 'نتيجتك يا ' + esc(S.name) + '</h1><p class="lead">' + verdict + '</p></div>' +
+    '<div class="stats"><div class="stat"><small>الدرجة</small><b>' + score + ' / ' + n + '</b></div><div class="stat"><small>' + (S.mode === 'full' ? 'الوقت المستخدم' : 'مدة التدريب') + '</small><b>' + fmt(used) + '</b></div><div class="stat"><small>أفضل نتيجة لك</small><b>' + best + '%</b></div></div>' +
+    '<section class="panel"><h2>أداؤك حسب الموضوع</h2><div class="bars">' + Object.keys(secs).map(k => '<div class="bar-row"><span>' + k + '</span><span class="track"><i style="width:' + Math.round(secs[k].c / secs[k].n * 100) + '%"></i></span><b>' + secs[k].c + ' / ' + secs[k].n + '</b></div>').join('') + '</div></section>' +
+    '<section class="panel"><h2>مراجعة الأسئلة</h2><div class="rev">' + Q.map((q, i) => {
+      const s = st(i), a = S.ans[i];
+      const yours = a != null && a !== q.a ? '<small>إجابتك: ' + L[a] + ') ' + q.o[a] + '</small>' : '';
+      return '<div class="rv"><span class="n">س' + (i + 1) + '</span><span class="pill ' + s.k + '">' + s.t + '</span><div><div class="qq">' + q.t + '</div>الإجابة: <b>' + L[q.a] + ') ' + q.o[q.a] + '</b>' + yours + '<small>' + q.e + '</small>' + (S.flags[i] ? '<span class="fl">علّمتَه للمراجعة</span>' : '') + '</div></div>';
+    }).join('') + '</div></section>' +
+    mailPanel +
+    '<div class="row2"><button class="cta" type="button" data-act="retry" style="flex:1 1 220px">أعد الاختبار</button><button class="ghost" type="button" data-act="home" style="flex:1 1 160px">الرئيسية</button></div>');
+}
+
+/* ---------- result email (needs MAIL_ENDPOINT) ---------- */
+async function sendSummary(btn){
+  if (!MAIL_ENDPOINT || !S.last || !S.last.email) return;
+  btn.disabled = true; const note = $('#mailNote');
+  try {
+    await fetch(MAIL_ENDPOINT, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(S.last)});
+    note.textContent = 'أُرسل الطلب. تفقّد بريدك خلال دقائق، وانظر في مجلد الرسائل غير المرغوبة إن لم تجده.';
+  } catch(e) { btn.disabled = false; note.textContent = 'تعذّر الإرسال. حاول مرة أخرى.'; }
+}
+
+/* ---------- exam screen ---------- */
+const scr = $('#screen');
+function viewQuestion(){
+  const q = S.Q[S.i], n = S.Q.length, last = S.i === n - 1, full = S.mode === 'full';
+  scr.innerHTML =
+    '<header class="bar"><div class="brandrow"><span class="logo">نبع</span><span class="exam">' + esc(S.bank.title) + ' · ' + esc(S.name) + '</span></div>' +
+    '<div class="clock" id="clock"><small>' + (full ? 'الوقت المتبقي' : 'وضع التدريب') + '</small>' + (full ? '<b id="tAll">' + fmt(S.total) + '</b>' : '') + '</div></header>' +
+    '<div class="sub" id="sub"><span>السؤال <b>' + (S.i + 1) + '</b> من ' + n + ' · ' + q.sec + '</span>' + (full ? '<span class="qt"><span id="tQ">' + S.per + '</span> ث</span>' : '') + '</div>' +
+    (full ? '<div class="meter" id="meter"><i id="mBar"></i></div>' : '') +
+    '<main class="qa"><p class="qtext">' + q.t + '</p><div class="opts" role="radiogroup" aria-label="الخيارات">' +
+    q.o.map((o, k) => '<button type="button" class="opt' + (S.ans[S.i] === k ? ' on' : '') + '" role="radio" aria-checked="' + (S.ans[S.i] === k) + '" data-k="' + k + '"><i>' + L[k] + '</i><span>' + o + '</span></button>').join('') +
+    '</div></main>' +
+    '<footer class="foot"><div class="tiles" aria-hidden="true">' +
+    S.Q.map((_, k) => '<span class="tile' + (k === S.i ? ' cur' : '') + (S.ans[k] != null && k !== S.i ? ' done' : '') + (S.flags[k] ? ' flag' : '') + '">' + (k + 1) + '</span>').join('') +
+    '</div><div class="acts"><button type="button" class="flag' + (S.flags[S.i] ? ' on' : '') + '" id="bFlag" aria-pressed="' + !!S.flags[S.i] + '">تعليم للمراجعة</button>' +
+    '<button type="button" class="next" id="bNext">' + (last ? 'إنهاء الاختبار' : 'التالي') + '</button></div></footer>';
+  el = {tAll:$('#tAll'), tQ:$('#tQ'), bar:$('#mBar'), meter:$('#meter'), sub:$('#sub'), clock:$('#clock')};
+}
+function viewDone(){
+  scr.innerHTML = '<header class="bar"><div class="brandrow"><span class="logo">نبع</span><span class="exam">' + esc(S.bank.title) + '</span></div></header><div class="done-screen"><b>تم تسليم اختبارك</b><span>جارٍ تجهيز النتيجة…</span></div>';
+  el = {};
+}
+function viewIdle(){
+  scr.innerHTML = '<header class="bar"><div class="brandrow"><span class="logo">نبع</span><span class="exam">قاعة الاختبار</span></div></header><div class="done-screen"><b>في انتظار بدء الاختبار</b><span>الطاولة ' + TABLE + '</span></div>';
+  el = {};
+}
+
+function startQ(){
+  S.qEnd = Date.now() + S.per * 1000;
+  strokes.length = 0; redraw(); hint.hidden = false;
+  viewQuestion(); if (S.mode === 'full') tick();
+}
+async function begin(){
+  S.Q = S.bank.questions; S.per = S.bank.per; S.total = S.Q.length * S.per;
+  S.i = 0; S.ans = []; S.flags = []; S.timedOut = []; S.spent = []; S.w5 = false; S.w1 = false; S.busy = false;
+  S.t0 = Date.now(); S.tEnd = S.t0 + S.total * 1000;
+}
+function startExam(){
+  stopEvents(); stopAmbient();
+  begin();
+  const full = S.mode === 'full';
+  S.phase = full ? 'run' : 'practice';
+  startAmbient();
+  startQ();
+  clearInterval(tickId); if (full) tickId = setInterval(tick, 200);
+  if (full) { setTimeout(() => say('p1'), 400); T.walk = setTimeout(walk, 19000); }
+  T.typing = setTimeout(typing, 1200);
+  T.rare = setTimeout(rare, 8000);
+}
+const live = () => S.phase === 'run' || S.phase === 'practice';
+function pick(k){
+  if (!live()) return;
+  S.ans[S.i] = k; tap();
+  scr.querySelectorAll('.opt').forEach(b => { const on = +b.dataset.k === k; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+}
+function flag(){
+  S.flags[S.i] = !S.flags[S.i]; tap(.4);
+  const b = $('#bFlag'); b.classList.toggle('on', S.flags[S.i]); b.setAttribute('aria-pressed', S.flags[S.i]);
+  const tile = scr.querySelectorAll('.tile')[S.i]; if (tile) tile.classList.toggle('flag', S.flags[S.i]);
+}
+function next(auto){
+  if (!live()) return;
+  if (S.mode === 'full') S.spent[S.i] = S.per - Math.max(0, Math.ceil((S.qEnd - Date.now()) / 1000));
+  if (auto && S.ans[S.i] == null) S.timedOut[S.i] = true;
+  if (!auto) tap(.4);
+  S.i++;
+  if (S.i >= S.Q.length) finish('done'); else startQ();
+}
+function finish(reason){
+  const wasRun = S.phase === 'run';
+  S.phase = 'done'; clearInterval(tickId); stopEvents(); setPadUp(false);
+  viewDone();
+  if (reason === 'time') say('p4');
+  setTimeout(() => { stopAmbient(); viewResults(reason); }, reason === 'time' ? 3200 : 1800);
+}
+function tick(){
+  if (S.phase !== 'run') return;
+  const now = Date.now();
+  const all = Math.max(0, Math.ceil((S.tEnd - now) / 1000));
+  const q = Math.max(0, Math.ceil((S.qEnd - now) / 1000));
+  if (el.tAll) el.tAll.textContent = fmt(all);
+  if (el.tQ) el.tQ.textContent = q;
+  if (el.bar) el.bar.style.width = Math.max(0, (S.qEnd - now) / (S.per * 10)) + '%';
+  const lowQ = q <= 10, lowAll = all <= 60;
+  if (el.meter) el.meter.classList.toggle('low', lowQ);
+  if (el.sub) el.sub.classList.toggle('low', lowQ);
+  if (el.clock) el.clock.classList.toggle('low', lowAll);
+  if (!S.w5 && S.total > 420 && all <= 300 && all > 0) { S.w5 = true; say('p2'); }
+  if (!S.w1 && all <= 60 && all > 0) { S.w1 = true; say('p3'); }
+  if (all <= 0) { finish('time'); return; }
+  if (q <= 0) next(true);
+}
+
+/* ---------- LCD pad ---------- */
+const cv = $('#cv'), lcd = $('#lcd'), hint = $('#hint'), pen = $('#pen'), pad = $('#padwrap'), ctx = cv.getContext('2d');
+const strokes = [];
+let dpr = 1, drawing = false, cur = null;
+const mobile = matchMedia('(max-width:860px),(max-aspect-ratio:1/1)');
+function setPadUp(v){ pad.classList.toggle('up', !!v); if (!v) pen.classList.remove('on'); }
+function size(){
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const k = mobile.matches ? 1.4 : 2.6;
+  cv.width = Math.max(1, Math.round(cv.offsetWidth * dpr * k)); cv.height = Math.max(1, Math.round(cv.offsetHeight * dpr * k));
+  redraw();
+}
+function style(){
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.lineWidth = Math.max(2.4, cv.width / 150);
+  ctx.strokeStyle = '#a9f08c'; ctx.fillStyle = '#a9f08c';
+  ctx.shadowColor = 'rgba(169,240,140,.55)'; ctx.shadowBlur = cv.width / 220;
+}
+function redraw(){
+  ctx.clearRect(0, 0, cv.width, cv.height); style();
+  const W = cv.width, H = cv.height;
+  for (const s of strokes) {
+    if (s.length === 1) { ctx.beginPath(); ctx.arc(s[0][0] * W, s[0][1] * H, ctx.lineWidth / 2, 0, 7); ctx.fill(); continue; }
+    ctx.beginPath(); ctx.moveTo(s[0][0] * W, s[0][1] * H);
+    for (let k = 1; k < s.length - 1; k++) {
+      ctx.quadraticCurveTo(s[k][0] * W, s[k][1] * H, (s[k][0] + s[k + 1][0]) / 2 * W, (s[k][1] + s[k + 1][1]) / 2 * H);
+    }
+    const e = s[s.length - 1]; ctx.lineTo(e[0] * W, e[1] * H); ctx.stroke();
+  }
+}
+const clamp = v => Math.min(1, Math.max(0, v));
+function pt(e){ const r = cv.getBoundingClientRect(); return [clamp((e.clientX - r.left) / r.width), clamp((e.clientY - r.top) / r.height)]; }
+function movePen(e){
+  if (e.pointerType === 'touch') { pen.classList.remove('on'); return; }
+  const r = cv.getBoundingClientRect(), sc = r.width / cv.offsetWidth;
+  pen.style.transform = 'translate(' + ((e.clientX - r.left) / sc) + 'px,' + ((e.clientY - r.top) / sc) + 'px) rotate(28deg)';
+  pen.classList.add('on');
+}
+pad.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && live()) setPadUp(true); });
+pad.addEventListener('pointerleave', e => { if (!drawing && e.pointerType === 'mouse') setPadUp(false); });
+document.addEventListener('pointerdown', e => { if (!pad.contains(e.target)) setPadUp(false); });
+cv.addEventListener('pointerdown', e => {
+  if (!live()) return;
+  if (!mobile.matches && !pad.classList.contains('up')) { setPadUp(true); e.preventDefault(); return; }
+  e.preventDefault();
+  try { cv.setPointerCapture(e.pointerId); } catch(_){}
+  drawing = true; hint.hidden = true;
+  cur = [pt(e)]; strokes.push(cur); movePen(e);
+  style(); ctx.beginPath(); ctx.arc(cur[0][0] * cv.width, cur[0][1] * cv.height, ctx.lineWidth / 2, 0, 7); ctx.fill();
+});
+cv.addEventListener('pointermove', e => {
+  movePen(e);
+  if (!drawing || !cur) return;
+  const p = pt(e), l = cur[cur.length - 1];
+  cur.push(p); style();
+  ctx.beginPath(); ctx.moveTo(l[0] * cv.width, l[1] * cv.height); ctx.lineTo(p[0] * cv.width, p[1] * cv.height); ctx.stroke();
+});
+const endDraw = e => { drawing = false; cur = null; if (e && e.pointerType === 'mouse' && !pad.matches(':hover')) setPadUp(false); };
+cv.addEventListener('pointerup', endDraw);
+cv.addEventListener('pointercancel', endDraw);
+$('#clr').addEventListener('click', () => { strokes.length = 0; redraw(); hint.hidden = false; tap(.5); });
+if (window.ResizeObserver) new ResizeObserver(size).observe(lcd); else window.addEventListener('resize', size);
+size();
+
+/* ---------- screen scaling ---------- */
+const monitor = $('#monitor');
+function fit(){
+  if (mobile.matches) { scr.style.width = ''; scr.style.height = ''; scr.style.transform = ''; return; }
+  const w = monitor.clientWidth, h = monitor.clientHeight; if (!w) return;
+  const k = w / 800;
+  scr.style.width = '800px'; scr.style.height = (h / k) + 'px'; scr.style.transform = 'scale(' + k + ')';
+}
+if (window.ResizeObserver) new ResizeObserver(fit).observe(monitor);
+window.addEventListener('resize', fit);
+mobile.addEventListener && mobile.addEventListener('change', () => { fit(); size(); });
+fit();
+
+/* ---------- wiring ---------- */
+body.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const a = b.dataset.act;
+  initAudio();
+  if (a === 'pick') { S.exam = EXAMS.find(x => x.id === b.dataset.exam); S.bankId = S.exam.banks[0]; viewSetup(); }
+  else if (a === 'bank') { S.bankId = b.dataset.id; viewSetup(); }
+  else if (a === 'mode') { S.mode = b.dataset.mode; viewSetup(); }
+  else if (a === 'home') { viewHome(); }
+  else if (a === 'setup') { viewSetup(); }
+  else if (a === 'checkin') { S.bank = BANKS[S.bankId]; viewCheckin(); }
+  else if (a === 'rules') { toRules(); }
+  else if (a === 'soundtest') {
+    initAudio().then(() => {
+      const ok = !!bufs.p1 && S.sound;
+      if (ok) { play('p1', {gain:1}); play('key1', {dur:2.2, rand:true, gain:.4, pan:-.6}); }
+      const m = $('#stMsg'); if (m) m.textContent = !S.sound ? 'الصوت متوقف، شغّله من الزر في الأعلى.' : (ok ? 'إن سمعت الصوت فأنت جاهز.' : 'تعذّر تحميل الأصوات، سيعمل الاختبار بدونها.');
+    });
+  }
+  else if (a === 'enter') { S.bank = BANKS[S.bankId]; viewIdle(); countdown(); }
+  else if (a === 'retry') { viewIdle(); countdown(); }
+  else if (a === 'sendmail') { sendSummary(b); }
+});
+scr.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.classList.contains('opt')) pick(+b.dataset.k);
+  else if (b.id === 'bNext') next(false);
+  else if (b.id === 'bFlag') flag();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') setPadUp(false);
+  if (!live() || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === 'Enter' && e.target === document.body) { next(false); return; }
+  const n = '1234'.indexOf(e.key);
+  if (n > -1 && n < S.Q[S.i].o.length) pick(n);
+});
+const snd = $('#snd');
+snd.addEventListener('click', () => {
+  S.sound = !S.sound;
+  snd.textContent = 'الصوت: ' + (S.sound ? 'يعمل' : 'متوقف'); snd.setAttribute('aria-pressed', S.sound);
+  if (master) master.gain.value = S.sound ? 1 : 0;
+  initAudio();
+});
+
+/* ---------- boot ---------- */
+viewIdle();
+Promise.all(['qudrat','tahsili-math','tahsili-physics'].map(loadBank))
+  .then(viewHome)
+  .catch(() => { body.innerHTML = '<p class="err">تعذّر تحميل الأسئلة. حدّث الصفحة وحاول مرة أخرى.</p>'; });
+})();
+</script>

@@ -1,0 +1,43 @@
+Act as an expert Senior Full-Stack Engineer and EdTech Product Designer.
+We are upgrading "رَكْز" (RAKZ) to deliver an authentic split-screen Interactive E-Book & Scratchpad experience backed by a 9-chapter Tahsili Math curriculum, non-repeating Qudurat/Tahsili question banks, direct integration with the `@daralharf-CH` YouTube channel for math explanations, a fast-paced Play-and-Solve game, and Phase 2 core features. Maintain our Eye-Care Warm Paper & Soft Dark Mode theme, `IBM Plex Sans Arabic` font, and strict RTL layout (`dir="rtl"`).
+
+PART 1 — Split-Screen Interactive Book, Scratchpad & Popup Video ("الكتاب التفاعلي + سبورة الحل + فيديو الشرح المنبثق") at `/library/[skillId]`:
+1. Two-Page Open Book Layout (Desktop Split-Screen / Mobile Tabbed Toggle):
+   - **Right Page (صفحة الشرح والقوانين):** Displays structured lesson explanations with highlighted key rules ("الزبدة في 30 ثانية"), highlighted amber callouts for "فخ قياس" (Qiyas traps), step-by-step solving strategies, and a prominent **"فيديو الشرح" (Watch Lesson Video)** button directly beneath each rule/example card.
+   - **Left Page (صفحة الأسئلة التفاعلية):** Displays numbered Qiyas/Tahsili-style MCQ cards with 4 clickable options (`أ`, `ب`, `ج`, `د`), instant grading, detailed step-by-step solution reveal, bookmark button, and report-question icon.
+   - **Top Book Toolbar:** Includes "التالي" (Next Lesson), "السابق" (Previous Lesson), and a prominent **"سبورة الحل" (Scratchpad Whiteboard)** toggle button.
+2. In-App Lightbox Video Modal + `@daralharf-CH` Channel Fetcher (`/api/youtube-daralharf`):
+   - Build a backend route `/api/youtube-daralharf?topic=...` that fetches matching lesson videos from the official YouTube channel `https://www.youtube.com/@daralharf-CH/videos` (using YouTube channel RSS feed / search API fallback with curated Dar Al-Harf video IDs) so students get real math explanation videos from `@daralharf-CH` inside the app.
+   - Clicking **"فيديو الشرح"** opens a centered dark-backdrop modal overlay (`z-50`) above the book page with an embedded `youtube-nocookie.com/embed` player (plus channel video selector & custom URL input) and a clear close button (`X`).
+3. Interactive Drawing Scratchpad Overlay ("سبورة الحل"):
+   - Clicking "سبورة الحل" activates a smooth HTML5 Canvas overlay directly on top of the split-screen book (touch, stylus, and mouse support) so the student can write equations and draw geometry right over the questions! Include floating controls: Pen colors (dark ink, teal, red, yellow highlighter), stroke thickness, Eraser, Clear Board, and Close button.
+
+PART 2 — Comprehensive 9-Chapter Tahsili Math + Non-Repeating Qudurat Banks:
+4. Structured Curriculum & Modular Banks (`public/banks/` + `src/lib/questionBank.ts`):
+   - Build all 9 core Tahsili Math chapters with original, newly authored practice problems (do NOT copy copyrighted PDF text verbatim; author fresh problems covering the exact same mathematical rules and patterns):
+     1) المنطق الرياضي والهندسة (Mathematical Logic & Geometry)
+     2) المثلثات والمضلعات (Triangles & Polygons)
+     3) الأشكال الرباعية والتشابه والتحويلات (Quadrilaterals, Similarity & Transformations)
+     4) الدائرة (Circles)
+     5) الدوال والمتباينات والمصفوفات (Functions, Inequalities & Matrices)
+     6) كثيرات الحدود ودوالها (Polynomials & Their Functions)
+     7) الدوال العكسية والجذرية والنسبية (Inverse, Radical & Rational Functions)
+     8) المتتابعات والمتسلسلات (Sequences & Series)
+     9) الاحتمالات والإحصاء (Probability & Statistics)
+   - Also maintain modular JSON banks for Qudurat (`public/banks/einstein-quant.json` and `public/banks/leaks-verbal.json`) with 180+ total starter questions across all tracks, engineered to scale to 5,000+ questions.
+5. Strict Zero-Repeat Student Engine + Bulk Importer:
+   - Track solved `questionId`s in `localStorage` so questions NEVER repeat unless reset. Show progress counters and include a Bulk Importer modal to paste/upload JSON or CSV question sets.
+
+PART 3 — Play-and-Solve Qiyas Game ("تحدي البرق - العب وحل") at `/game`:
+6. Fast-Paced Gamified Arena:
+   - 60-second & 3-Hearts (❤️❤️❤️) speed-solving game pulling rapid math, quant, and verbal questions.
+   - Features: Streak Combo Multiplier (`x2`, `x3`, `x4`), `+3s` time bonus for consecutive correct answers, toggleable Web Audio sound effects, High Score persistence in `localStorage`, and Focus Battery charge rewards.
+
+PART 4 — Smart Tutor, Deep Focus & Plan:
+7. "المدرس الخاص AI" at `/tutor`: Connected to our curriculum, Dar Al-Harf video fetcher (`/api/youtube-daralharf`), and question banks (`/api/tutor`), rendering a Tutor Card with popup/embedded video, rule summary, Qiyas trap, and an unrepeated practice question.
+8. "غرفة التركيز ومكافحة التشتت" at `/focus`: Fullscreen focus timer (25m, 45m, or Qiyas Sprint) using `Page Visibility API` & `window.blur` to detect tab-switching, trigger a "مخالفة تشتت" alert + Web Audio tone, deduct from "بطارية التركيز", and log escape attempts.
+9. "مسار الجرعات اليومية وصندوق الطوارئ" at `/plan`: Generates daily micro-missions from unrepeated questions and auto-activates **72-Hour Emergency Mode ("صندوق الطوارئ")** when exam <= 3 days away (serving only previously missed questions + rule flashcards).
+10. Navigation:
+    - Update mobile bottom nav and desktop header cleanly: الرئيسية (`/`), الكتاب والبنوك (`/library`), العب وحل (`/game`), المدرس الخاص (`/tutor`), التركيز (`/focus`), الخطة (`/plan`).
+
+Verify zero TypeScript errors and ensure `npm run build` succeeds cleanly.
