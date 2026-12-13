@@ -24,7 +24,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let stored: string | null = null;
     try {
-      stored = window.localStorage.getItem(STORAGE_KEY);
+      stored = window.sessionStorage.getItem(STORAGE_KEY);
     } catch (error) {
       void error;
     }
@@ -41,7 +41,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     setTheme(next);
     document.documentElement.classList.toggle("dark", next === "dark");
     try {
-      window.localStorage.setItem(STORAGE_KEY, next);
+      window.sessionStorage.setItem(STORAGE_KEY, next);
     } catch (error) {
       void error;
     }

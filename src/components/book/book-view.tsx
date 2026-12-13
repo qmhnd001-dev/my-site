@@ -44,10 +44,10 @@ function BookQuestionCard({
   const report = () => {
     setReported(true);
     try {
-      const raw = window.localStorage.getItem("rakz-reported-questions");
+      const raw = window.sessionStorage.getItem("rakz-reported-questions");
       const ids: string[] = raw ? (JSON.parse(raw) as string[]) : [];
       if (!ids.includes(question.id)) {
-        window.localStorage.setItem(
+        window.sessionStorage.setItem(
           "rakz-reported-questions",
           JSON.stringify([...ids, question.id]),
         );
@@ -358,7 +358,12 @@ export function BookView({ skill }: { skill: CurriculumSkill }) {
       </div>
 
       {videoTopic ? (
-        <VideoModal open topic={videoTopic} onClose={() => setVideoTopic(null)} />
+        <VideoModal
+          open
+          topic={videoTopic}
+          chapterId={skill.id}
+          onClose={() => setVideoTopic(null)}
+        />
       ) : null}
     </div>
   );

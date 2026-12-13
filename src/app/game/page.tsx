@@ -41,7 +41,7 @@ export default function GamePage() {
 
   useEffect(() => {
     try {
-      setBest(Number(window.localStorage.getItem(BEST_KEY) ?? "0") || 0);
+      setBest(Number(window.sessionStorage.getItem(BEST_KEY) ?? "0") || 0);
     } catch {
       setBest(0);
     }
@@ -66,7 +66,7 @@ export default function GamePage() {
     if (score > best) {
       setBest(score);
       try {
-        window.localStorage.setItem(BEST_KEY, String(score));
+        window.sessionStorage.setItem(BEST_KEY, String(score));
       } catch {
         return;
       }

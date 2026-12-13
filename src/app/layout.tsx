@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     "منصة دراسية عربية للقدرات الكمية واللفظية والتحصيلي، مع بنوك أسئلة ومكتبة تفاعلية وخطة يومية.",
 };
 
-const themeScript = `(function(){try{var t=localStorage.getItem('rakz-theme');var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;if(d)document.documentElement.classList.add('dark');}catch(e){}})();`;
+const themeScript = `(function(){try{var t=sessionStorage.getItem('rakz-theme');var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;if(d)document.documentElement.classList.add('dark');}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

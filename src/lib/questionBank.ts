@@ -49,7 +49,7 @@ export function getPoolQuestions(pool: QuestionPool): BankQuestion[] {
 export function readCustomBank(): BankQuestion[] {
   if (typeof window === "undefined") return [];
   try {
-    const raw = window.localStorage.getItem(CUSTOM_KEY);
+    const raw = window.sessionStorage.getItem(CUSTOM_KEY);
     if (!raw) return [];
     const parsed: unknown = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
@@ -62,7 +62,7 @@ export function readCustomBank(): BankQuestion[] {
 export function saveCustomBank(questions: BankQuestion[]): void {
   if (typeof window === "undefined") return;
   try {
-    window.localStorage.setItem(CUSTOM_KEY, JSON.stringify(questions));
+    window.sessionStorage.setItem(CUSTOM_KEY, JSON.stringify(questions));
   } catch {
     return;
   }

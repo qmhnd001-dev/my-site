@@ -82,37 +82,19 @@ interface ProgressContextValue {
   resetSkill: (skillId: string) => void;
   resetSolved: () => void;
   resetAll: () => void;
+  restartSession: () => void;
   addFocusCharge: (points: number) => void;
   registerDistraction: () => void;
   setExamDate: (date: string) => void;
   getSkillStats: (skill: CurriculumSkill) => SkillStats;
 }
 
-const starterAnswers: AnswerMap = {
-  "kommi-ratios-q1": 1,
-  "kommi-ratios-q2": 3,
-  "kommi-ratios-q3": 0,
-  "kommi-averages-q1": 1,
-  "kommi-averages-q2": 1,
-  "lafzi-analogy-q1": 1,
-  "lafzi-analogy-q2": 1,
-  "lafzi-analogy-q3": 0,
-  "tahsili-functions-q1": 3,
-  "tahsili-functions-q2": 1,
-};
-
-const starterCorrectMap: AnswerMap = Object.fromEntries(
-  allSkills.flatMap((skill) =>
-    skill.questions.map((question) => [question.id, question.correctIndex]),
-  ),
-);
-
 const initialState = (): ProgressState => ({
-  answers: { ...starterAnswers },
-  correctMap: { ...starterCorrectMap },
-  solvedIds: Object.keys(starterAnswers),
+  answers: {},
+  correctMap: {},
+  solvedIds: [],
   bookmarks: [],
-  dailyAnswered: 4,
+  dailyAnswered: 0,
   dailyDate: "",
   batteryBonus: 0,
   distractions: 0,
@@ -142,13 +124,13 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const fallback = initialState();
     try {
-      const stored = window.localStorage.getItem(STORAGE_KEY);
+      const stored = window.sessionStorage.getItem(STORAGE_KEY);
       if (stored) {
         const candidate = JSON.parse(stored) as Partial<ProgressState>;
         setState({
           answers: isAnswerMap(candidate.answers) ? candidate.answers : fallback.answers,
           correctMap: isAnswerMap(candidate.correctMap)
-            ? { ...starterCorrectMap, ...candidate.correctMap }
+            ? candidate.correctMap
             : fallback.correctMap,
           solvedIds: isStringArray(candidate.solvedIds) ? candidate.solvedIds : fallback.solvedIds,
           bookmarks: isStringArray(candidate.bookmarks) ? candidate.bookmarks : [],
@@ -179,7 +161,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!state.hydrated) return;
     try {
-      window.localStorage.setItem(
+      window.sessionStorage.setItem(
         STORAGE_KEY,
         JSON.stringify({
           answers: state.answers,
@@ -265,7 +247,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     setState((previous) => ({
       ...previous,
       answers: {},
-      correctMap: { ...starterCorrectMap },
+      correctMap: {},
       solvedIds: [],
       dailyAnswered: 0,
       dailyDate: new Date().toDateString(),
@@ -278,6 +260,16 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       ...initialState(),
       hydrated: true,
     }));
+  }, []);
+
+  const restartSession = useCallback(() => {
+    try {
+      window.sessionStorage.clear();
+    } catch (error) {
+      void error;
+    }
+    setState({ ...initialState(), hydrated: true });
+    setWelcomeOpen(true);
   }, []);
 
   const addFocusCharge = useCallback((points: number) => {
@@ -375,6 +367,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       resetSkill,
       resetSolved,
       resetAll,
+      restartSession,
       addFocusCharge,
       registerDistraction,
       setExamDate,
@@ -404,6 +397,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     resetSkill,
     resetSolved,
     resetAll,
+    restartSession,
     addFocusCharge,
     registerDistraction,
     setExamDate,

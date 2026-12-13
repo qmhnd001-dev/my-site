@@ -36,6 +36,7 @@ export default function DashboardPage() {
     examType,
     examDate,
     openWelcome,
+    restartSession,
     getSkillStats,
   } = useProgress();
 
@@ -50,6 +51,7 @@ export default function DashboardPage() {
     allSkills[0];
   const missionStats = getSkillStats(mission);
   const batteryLevel = Math.round(focusBattery / 20);
+  const hasStarted = totalAnswered > 0 || dailyAnswered > 0;
   const dailyGoal = 6;
 
   return (
@@ -61,19 +63,28 @@ export default function DashboardPage() {
             خطتك اليومية جاهزة
           </p>
           <h1 className="text-3xl font-bold leading-tight sm:text-4xl">
-            مرحبًا بعودتك إلى فهم
+            أهلاً بك في فهم
           </h1>
           <p className="mt-2 max-w-xl text-sm leading-7 text-muted">
             كل مهارة صغيرة تقربك من الدرجة التي تريدها. ابدأ بالزبدة في ٣٠ ثانية، ثم اختبر نفسك فورًا.
           </p>
         </div>
-        <Link
-          href="/library"
-          className="focus-ring inline-flex w-fit items-center gap-2 rounded-2xl bg-brand px-5 py-3 text-sm font-bold text-paper transition-opacity hover:opacity-90"
-        >
-          افتح المكتبة الذكية
-          <ArrowLeft size={17} />
-        </Link>
+        <div className="flex flex-wrap items-center gap-3">
+          <Link
+            href="/library"
+            className="focus-ring inline-flex w-fit items-center gap-2 rounded-2xl bg-brand px-5 py-3 text-sm font-bold text-paper transition-opacity hover:opacity-90"
+          >
+            افتح المكتبة الذكية
+            <ArrowLeft size={17} />
+          </Link>
+          <button
+            type="button"
+            onClick={restartSession}
+            className="focus-ring rounded-xl border border-line bg-surface px-3 py-2 text-[11px] font-bold text-muted hover:text-brand"
+          >
+            ابدأ من جديد
+          </button>
+        </div>
       </section>
 
       {studentName ? (
@@ -174,7 +185,9 @@ export default function DashboardPage() {
           </div>
           <div className="mt-5 flex items-center gap-2 border-t border-line pt-4 text-xs text-muted">
             <TrendingUp size={15} className="text-mastery" />
-            أجبت بشكل صحيح عن {totalCorrect} من {totalQuestions} سؤالًا في بنك الأسئلة
+            {hasStarted
+              ? `أجبت بشكل صحيح عن ${totalCorrect} من ${totalQuestions} سؤالًا في بنك الأسئلة`
+              : "لم تبدأ بعد — أجب عن أول سؤال لتبدأ قياس جاهزيتك."}
           </div>
         </div>
 
@@ -188,12 +201,15 @@ export default function DashboardPage() {
               <BatteryMedium size={20} />
             </span>
           </div>
-          <div className="flex items-end gap-1.5" aria-label={`بطارية التركيز ${focusBattery} بالمئة`}>
+          <div
+            className="flex items-end gap-1.5"
+            aria-label={hasStarted ? `بطارية التركيز ${focusBattery} بالمئة` : "بطارية التركيز لم تبدأ بعد"}
+          >
             {[1, 2, 3, 4, 5].map((segment) => (
               <div
                 key={segment}
                 className={`h-12 flex-1 rounded-lg transition-colors duration-500 ${
-                  segment <= batteryLevel
+                  hasStarted && segment <= batteryLevel
                     ? focusBattery < 50
                       ? "bg-caution"
                       : "bg-mastery"
@@ -203,7 +219,9 @@ export default function DashboardPage() {
             ))}
           </div>
           <div className="mt-3 flex items-center justify-between text-xs">
-            <span className="font-bold tabular-nums text-lg">{focusBattery}%</span>
+            <span className="font-bold tabular-nums text-lg">
+              {hasStarted ? `${focusBattery}%` : "لم تبدأ بعد"}
+            </span>
             <span className="text-muted">{dailyAnswered} أسئلة اليوم</span>
           </div>
           <div className="mt-5 rounded-2xl bg-paper p-3 text-xs leading-6 text-muted">
@@ -224,7 +242,9 @@ export default function DashboardPage() {
           </div>
           <div className="mt-5 flex items-center justify-between gap-3 border-t border-paper/20 pt-4">
             <span className="text-xs opacity-90">
-              تقدّمك: {missionStats.correct}/{mission.questions.length} إجابات صحيحة
+              {hasStarted
+                ? `تقدّمك: ${missionStats.correct}/${mission.questions.length} إجابات صحيحة`
+                : "لم تبدأ بعد"}
             </span>
             <Link
               href={`/library/${mission.id}`}

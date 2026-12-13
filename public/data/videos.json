@@ -1,11 +1,88 @@
 {
-  "tahsili-math-logic": [],
-  "tahsili-math-triangles": [],
-  "tahsili-math-quadrilaterals": [],
-  "tahsili-math-circles": [],
-  "tahsili-math-functions": [],
-  "tahsili-math-polynomials": [],
-  "tahsili-math-inverse": [],
-  "tahsili-math-sequences": [],
-  "tahsili-math-probability": []
+  "tahsili-math-logic": [
+    {
+      "title": "01 المنطق الرياضي والهندسة",
+      "videoId": "OjpH9Tu-ZFU"
+    },
+    {
+      "title": "01| رياضيات تحصيلي ( المنطق الرياضي والهندسة ) الجزء الأول",
+      "videoId": "bV7KL8SddiM"
+    },
+    {
+      "title": "1- درس المنطق الرياضي 1 / رياضيات كتاب ناصر تحصيلي 2024",
+      "videoId": "7kDAV7GtZWo"
+    }
+  ],
+  "tahsili-math-triangles": [
+    {
+      "title": "خصائص المثلثات و المضلعات الخاصة و المنتظمة ( 9 - 4 )",
+      "videoId": "vmB4FR-KbXQ"
+    },
+    {
+      "title": "المضلعات",
+      "videoId": "EdZZZ_OeFL0"
+    }
+  ],
+  "tahsili-math-quadrilaterals": [
+    {
+      "title": "المراجعة الذهبية في رياضيات ٢ في التحصيلي - الأشكال الرباعية + التحويلات الهندسية + الدائرة",
+      "videoId": "QkxdIynryE4"
+    }
+  ],
+  "tahsili-math-circles": [
+    {
+      "title": "المراجعة الذهبية في رياضيات ٢ في التحصيلي - الأشكال الرباعية + التحويلات الهندسية + الدائرة",
+      "videoId": "QkxdIynryE4"
+    },
+    {
+      "title": "الزوايا والأقواس في الدائرة - الزاوية المماسية",
+      "videoId": "WeLGC5Hy9xU"
+    }
+  ],
+  "tahsili-math-functions": [
+    {
+      "title": "المراجعة الذهبية في رياضيات ٣ في التحصيلي - الدوال والمتباينات + المصفوفات",
+      "videoId": "_LraNZ1ZbI0"
+    }
+  ],
+  "tahsili-math-polynomials": [
+    {
+      "title": "المراجعة الذهبية في رياضيات ٣ في التحصيلي - كثيرات الحدود + العلاقات والدوال العكسية والجذرية",
+      "videoId": "D08pJ5qqvOw"
+    },
+    {
+      "title": "أصفار كثيرات الحدود (نظريتا الباقي والعوامل)",
+      "videoId": "OjNabdqnbQg"
+    }
+  ],
+  "tahsili-math-inverse": [
+    {
+      "title": "المراجعة الذهبية في رياضيات ٣ في التحصيلي - كثيرات الحدود + العلاقات والدوال العكسية والجذرية",
+      "videoId": "D08pJ5qqvOw"
+    },
+    {
+      "title": "مراجعة الفصل الرابع (العلاقات والدوال العكسية والجذرية) رياضيات ثاني ثانوي",
+      "videoId": "__RWnYWNy4g"
+    }
+  ],
+  "tahsili-math-sequences": [
+    {
+      "title": "الحلقة 29 | تحصيلي 24 رياضيات | القسم 08 المتتابعات والمتسلسلات",
+      "videoId": "1bbw0SI4Sc0"
+    },
+    {
+      "title": "17- المتتابعات والمتسلسلات / رياضيات كتاب ناصر تحصيلي 2024",
+      "videoId": "hfRSvLLLU4s"
+    }
+  ],
+  "tahsili-math-probability": [
+    {
+      "title": "19- الاحتمالات والاحصاء / رياضيات كتاب ناصر تحصيلي 2024",
+      "videoId": "6-5bbOW9yx4"
+    },
+    {
+      "title": "الحلقة 33 | تحصيلي 24 رياضيات | القسم 09 الاحتمالات والإحصاء",
+      "videoId": "qc4j1GJ9qfM"
+    }
+  ]
 }
