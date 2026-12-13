@@ -38,7 +38,7 @@ const navLinks: NavLink[] = [
   { href: "/plan", label: "الخطة", short: "الخطة", icon: CalendarDays },
   {
     href: "/hall/",
-    label: "قاعة الاختبار",
+    label: "قاعة الاختبار (محوسب وورقي)",
     short: "القاعة",
     icon: GraduationCap,
     plain: true,
@@ -102,7 +102,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               <Target size={21} strokeWidth={2.2} />
             </span>
             <span className="flex flex-col leading-none">
-              <span className="text-xl font-bold tracking-tight">نبع</span>
+              <span className="text-xl font-bold tracking-tight">فهم</span>
               <span className="mt-1 text-[10px] font-medium tracking-wide text-muted">
                 تركيزك يصنع نتيجتك
               </span>

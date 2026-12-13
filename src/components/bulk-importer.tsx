@@ -69,7 +69,7 @@ custom-1,ما قيمة ٢ + ٣؟,٤,٥,٦,٧,1,المجموع ٥,رياضيات`
       >
         <div className="mb-4 flex items-center justify-between">
           <div>
-            <p className="text-[11px] font-bold text-brand">بنوك نبع</p>
+            <p className="text-[11px] font-bold text-brand">بنوك فهم</p>
             <h2 className="text-lg font-bold">استيراد بنك أسئلة</h2>
           </div>
           <button

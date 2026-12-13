@@ -13,7 +13,7 @@ const arabicFont = IBM_Plex_Sans_Arabic({
 });
 
 export const metadata: Metadata = {
-  title: "نبع | منصة القدرات والتحصيلي",
+  title: "فهم | منصة القدرات والتحصيلي",
   description:
     "منصة دراسية عربية للقدرات الكمية واللفظية والتحصيلي، مع بنوك أسئلة ومكتبة تفاعلية وخطة يومية.",
 };

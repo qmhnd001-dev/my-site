@@ -61,7 +61,7 @@ export default function DashboardPage() {
             خطتك اليومية جاهزة
           </p>
           <h1 className="text-3xl font-bold leading-tight sm:text-4xl">
-            مرحبًا بعودتك إلى نبع
+            مرحبًا بعودتك إلى فهم
           </h1>
           <p className="mt-2 max-w-xl text-sm leading-7 text-muted">
             كل مهارة صغيرة تقربك من الدرجة التي تريدها. ابدأ بالزبدة في ٣٠ ثانية، ثم اختبر نفسك فورًا.
@@ -123,7 +123,7 @@ export default function DashboardPage() {
             قاعة اختبار مستقلة لمحاكاة أجواء الاختبار، تعمل داخل الموقع مباشرة.
           </p>
           <span className="mt-auto inline-flex items-center gap-2 pt-2 text-xs font-bold text-brand">
-            افتح قاعة الاختبار
+            افتح قاعة الاختبار (محوسب وورقي)
             <ArrowLeft size={14} />
           </span>
         </a>
@@ -285,7 +285,7 @@ export default function DashboardPage() {
               محاكاة
             </span>
           </div>
-          <h3 className="mt-4 text-lg font-bold">قاعة الاختبار (محاكاة)</h3>
+          <h3 className="mt-4 text-lg font-bold">قاعة الاختبار (محوسب وورقي)</h3>
           <p className="mt-3 line-clamp-2 text-xs leading-6 text-muted">
             جرّب أجواء الاختبار في قاعة مستقلة بأسئلة وصوت وتوقيت.
           </p>

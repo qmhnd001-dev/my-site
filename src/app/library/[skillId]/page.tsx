@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: SkillPageProps) {
   const { skillId } = await params;
   const skill = getSkill(skillId);
   return {
-    title: skill ? `${skill.title} | نبع` : "المهارة | نبع",
+    title: skill ? `${skill.title} | فهم` : "المهارة | فهم",
     description: skill?.description,
   };
 }

@@ -55,12 +55,12 @@ export function WelcomeGate() {
       className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-3 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
-      aria-label="مرحبًا بك في نبع"
+      aria-label="مرحبًا بك في فهم"
     >
       <div className="max-h-[94vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-line bg-surface p-5 shadow-2xl sm:p-7">
         <div className="mb-5 flex items-start justify-between gap-3">
           <div>
-            <p className="text-[11px] font-bold text-brand">نبع · خطوتك الأولى</p>
+            <p className="text-[11px] font-bold text-brand">فهم · خطوتك الأولى</p>
             <h2 className="mt-1 text-2xl font-bold">
               {step === "form" ? "مرحبًا بك! لنهيّئ خطتك" : "كل شيء جاهز — كيف تبدأ؟"}
             </h2>

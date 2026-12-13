@@ -1,5 +1,5 @@
-<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><style>[hidden]{display:none!important}body{margin:0}:root{color-scheme:light}</style><title>قاعة نبع</title>
-<meta name="claude:search" content="لعبة محاكاة لقاعة اختبار حاسب بمنظور الشخص الأول: تجلس في مقصورة رمادية أمام شاشة فيها أسئلة القدرات العامة أو التحصيلي (رياضيات وفيزياء)، وبجانبك سبورة LCD حمراء تكتب عليها. فيها صفحة رئيسية وتسجيل دخول وتعليمات وعدّ تنازلي قبل الدخول، وعداد لكل سؤال، وأصوات قاعة حقيقية ومراقب يمر خلفك. واجهة عربية من اليمين تعمل على الجوال.">
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><style>[hidden]{display:none!important}body{margin:0}:root{color-scheme:light}</style><title>قاعة فهم</title>
+<meta name="claude:search" content="لعبة محاكاة لقاعة اختبار القدرات العامة والتحصيلي (رياضيات وفيزياء). تجلس إما أمام شاشة حاسب بمنظور الشخص الأول مع سبورة LCD وعدّاد لكل سؤال، أو على طاولة اختبار ورقي مع كتيّب أسئلة وورقة تظليل بقلم رصاص وممحاة. فيها تسجيل دخول واختيار المادة وعدد الأسئلة وأصوات قاعة ومراقب يمر خلفك، ثم نتيجة ومراجعة وملخص بريد. واجهة عربية تعمل على الجوال.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -184,6 +184,164 @@ p.lead{margin:6px 0 0;font-size:17px;line-height:1.7;color:var(--ink-2);max-widt
 .mail .mb ul{margin:6px 0;padding:0 20px 0 0}
 .note{margin:10px 0 0;font-size:14px;color:var(--ink-2)}
 
+/* ---------- Paper exam (desk) ---------- */
+.desk{position:fixed;inset:0;z-index:30;background:radial-gradient(ellipse at 50% 30%,#3a4144,#1d2224 75%);display:flex;flex-direction:column;overflow:hidden}
+.stage{flex:1;min-height:0;display:grid;place-items:center;padding-bottom:6px}
+.deskwrap{position:relative;width:min(100vw,calc((100dvh - 78px)*1056/604));aspect-ratio:1056/604;container-type:inline-size}
+.dimg{position:absolute;inset:0;width:100%;height:100%;display:block;filter:drop-shadow(0 2cqw 2.4cqw rgba(0,0,0,.55));pointer-events:none}
+.tool{position:absolute;top:4.2%;height:5.6%;border:0;background:transparent;border-radius:99px;padding:0}
+.tool.pen{left:28.2%;width:16.5%}
+.tool.pencil{left:46.9%;width:18.7%}
+.tool.eraser{left:67.4%;width:6%}
+.tool:hover{box-shadow:0 0 0 2px rgba(255,214,102,.55)}
+.tool.sel{box-shadow:0 0 0 3px #ffd666,0 0 1.2cqw rgba(255,214,102,.65)}
+.bk{position:absolute;left:6%;top:8.5%;width:39%}
+.sh{position:absolute;right:5%;top:8.3%;width:39%;transform:rotate(.5deg);transform-origin:50% 0}
+.paper{position:relative;background:#fbfaf5;box-shadow:0 .4cqw 1.2cqw rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.08);color:#1c2224;container-type:inline-size;aspect-ratio:3/4;overflow:hidden}
+.bpage{animation:turn .32s ease-out}
+@keyframes turn{from{transform:perspective(1200px) rotateY(-38deg);transform-origin:100% 50%;opacity:.4}to{transform:none;opacity:1}}
+.bin{position:absolute;inset:0;padding:5.5cqw 6cqw 8cqw;font-size:3.35cqw;line-height:1.7;display:flex;flex-direction:column;gap:2.2cqw}
+.bh{display:flex;justify-content:space-between;align-items:baseline;border-bottom:.4cqw solid #1c2224;padding-bottom:1.2cqw;font-size:2.7cqw;color:#44525a;flex:none}
+.bh b{font-family:var(--brand);font-size:4.4cqw;color:var(--teal-deep)}
+.bq{display:grid;grid-template-columns:auto 1fr;gap:2cqw;align-items:start}
+.bq .no{width:5.6cqw;height:5.6cqw;border-radius:50%;border:.35cqw solid #1c2224;display:grid;place-items:center;font-size:3cqw;font-weight:700;line-height:1;margin-top:.6cqw;font-variant-numeric:tabular-nums}
+.bq .tx{font-weight:500}
+.bsec{font-size:2.8cqw;color:var(--teal-deep);font-weight:700;border-right:.8cqw solid var(--teal);padding-right:1.6cqw;margin-top:.4cqw}
+.bopts{display:grid;grid-template-columns:1fr;gap:.2cqw 3cqw;margin-top:.6cqw;font-size:3.1cqw;line-height:1.55}
+.bopts.two{grid-template-columns:1fr 1fr}
+.bopts span{display:flex;gap:1.2cqw}
+.bopts i{font-style:normal;font-weight:700;color:var(--teal-deep);flex:none}
+.bfoot{position:absolute;left:0;right:0;bottom:2.6cqw;text-align:center;font-size:2.6cqw;color:#6a777c}
+.cov{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:3cqw}
+.cov .lg{font-family:var(--brand);font-size:15cqw;color:var(--teal);line-height:1}
+.cov h3{margin:0;font-size:6cqw;color:var(--teal-deep)}
+.cov .xm{font-size:4cqw;font-weight:600}
+.cov .meta{display:grid;gap:1cqw;font-size:3.4cqw;color:#3b484d;background:#eef2f1;border-radius:1.2cqw;padding:3cqw 4cqw;text-align:start}
+.cov .meta b{color:var(--ink)}
+.cov ul{margin:0;padding:0 5cqw 0 0;text-align:start;font-size:3.1cqw;line-height:1.7;color:#3b484d}
+.bcv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;z-index:3}
+.desk[data-cur="pencil"] .bcv{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M3 29l2-8L22 4l6 6L11 27z' fill='%23e8b84a' stroke='%23222' stroke-width='1.5'/%3E%3Cpath d='M3 29l2-8 6 6z' fill='%23333'/%3E%3C/svg%3E") 3 29,crosshair}
+.desk[data-cur="pen"] .bcv{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M3 29l2-8L22 4l6 6L11 27z' fill='%232e5bd8' stroke='%23222' stroke-width='1.5'/%3E%3Cpath d='M3 29l2-8 6 6z' fill='%23111'/%3E%3C/svg%3E") 3 29,crosshair}
+.desk[data-cur="eraser"] .bcv{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Crect x='5' y='9' width='22' height='14' rx='3' fill='%23f2efe9' stroke='%23222' stroke-width='1.5'/%3E%3Crect x='5' y='9' width='8' height='14' rx='3' fill='%23c8412f'/%3E%3C/svg%3E") 16 16,crosshair}
+/* answer sheet */
+.sheet{--bs:2.05cqw;--rh:2.5cqw;--fs:2cqw}
+.sin{position:absolute;inset:0;padding:3.6cqw 6.2cqw 2.4cqw;font-size:var(--fs);display:flex;flex-direction:column;gap:1.8cqw;line-height:1.3}
+.tm{position:absolute;top:6cqw;bottom:5cqw;width:2.4cqw;background:repeating-linear-gradient(#111 0 1.3cqw,transparent 1.3cqw 3.07cqw)}
+.tm.l{left:1cqw}.tm.r{right:1cqw}
+.sh-h{display:grid;grid-template-columns:16cqw 1fr 16cqw;align-items:center;gap:2cqw;flex:none;border-bottom:.35cqw solid #6f9096;padding-bottom:1.4cqw}
+.sh-h .lg{font-family:var(--brand);font-size:8.5cqw;color:var(--teal);line-height:1;text-align:start}
+.sh-h .tt{text-align:center;line-height:1.5}
+.sh-h .tt b{display:block;font-size:3.1cqw}
+.sh-h .tt span{font-size:2.4cqw;color:#3b484d}
+.bar-c{height:6.2cqw;background:repeating-linear-gradient(90deg,#111 0 .35cqw,transparent .35cqw .7cqw,#111 .7cqw 1.4cqw,transparent 1.4cqw 1.75cqw,#111 1.75cqw 2.1cqw,transparent 2.1cqw 2.8cqw);opacity:.85}
+.sh-top{display:grid;grid-template-columns:1fr 41cqw;gap:2.4cqw;flex:none}
+.fl{display:grid;gap:1.9cqw;align-content:start}
+.fl p{margin:0;display:grid;grid-template-columns:auto 1fr;gap:1.4cqw;align-items:end;font-size:2.3cqw}
+.fl p i{border-bottom:.25cqw solid #7b8d91;min-height:3.2cqw;font-style:normal;font-family:var(--brand);font-size:2.9cqw;color:#1e3a8a;line-height:1.4;overflow:hidden;white-space:nowrap}
+.ins{border:.25cqw solid #6f9096;border-radius:1.2cqw;padding:1.4cqw 1.8cqw;font-size:1.85cqw;line-height:1.55;background:#fbfdfd}
+.ins b{display:block;font-size:2.2cqw;color:var(--teal-deep)}
+.ins ul{margin:.4cqw 0 0;padding:0 2cqw 0 0}
+.ins .ex{display:flex;gap:1.2cqw;align-items:center;margin-top:.8cqw}
+.ex s{width:2.2cqw;height:2.2cqw;border-radius:50%;border:.2cqw solid #4c7a82;display:grid;place-items:center;font-size:1.7cqw;text-decoration:none;color:#1b2427;line-height:1}
+.ex s.ok{background:radial-gradient(circle at 40% 35%,#666,#1c1c1c 70%);border-color:#222}
+.idb{border:.25cqw solid #6f9096;border-radius:1.2cqw;background:#fbfdfd;overflow:hidden}
+.idb h5{margin:0;text-align:center;background:#dfeaea;font-size:2.3cqw;padding:.6cqw 0;border-bottom:.2cqw solid #9db4b6}
+.idg{display:grid;grid-template-columns:repeat(10,1fr);gap:0 .2cqw;padding:1cqw 1.2cqw 1.2cqw}
+.idc{display:flex;flex-direction:column;align-items:center;gap:.28cqw}
+.idc .bx{width:3.1cqw;height:2.7cqw;border:.2cqw solid #6f9096;margin-bottom:.4cqw;background:#fff;font-size:1.7cqw;text-align:center;line-height:2.5cqw;color:#1e3a8a;font-family:var(--brand)}
+.area{flex:1;min-height:0;border:.25cqw solid #6f9096;border-radius:1.2cqw;background:#fbfdfd;display:flex;flex-direction:column;overflow:hidden}
+.area h5{margin:0;text-align:center;background:#dfeaea;font-size:2.3cqw;padding:.6cqw 0;border-bottom:.2cqw solid #9db4b6;flex:none}
+.cols{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1cqw;padding:.9cqw 1cqw}
+.col{display:flex;flex-direction:column;border-left:.2cqw solid #b9cacb;padding-left:.4cqw}
+.col:last-child{border-left:0}
+.rw{display:flex;align-items:center;justify-content:flex-start;gap:.45cqw;height:var(--rh);padding:0 .5cqw;font-variant-numeric:tabular-nums}
+.rw:nth-child(10n+6),.rw:nth-child(10n+7),.rw:nth-child(10n+8),.rw:nth-child(10n+9),.rw:nth-child(10n+10){background:#e6f0f0}
+.rw.dup{background:#fbe1dc!important}
+.rw .n{width:3.1cqw;text-align:start;color:#1b2427;font-size:1.95cqw}
+.rw.unused .n{color:#9aa9ab}
+.bb{width:var(--bs);height:var(--bs);flex:none;border-radius:50%;border:.17cqw solid #4c7a82;background:#fff;color:#4c7a82;font-size:1.45cqw;line-height:1;padding:0;display:grid;place-items:center;font-family:var(--font);position:relative;cursor:pointer}
+.bb:hover:not(.off){border-color:#c8412f;box-shadow:0 0 0 .22cqw rgba(200,65,47,.35)}
+.bb.off{border-color:#c4d2d3;color:#c4d2d3;cursor:default;background:#f4f8f8}
+.bb.shd{color:transparent;border-color:#222;background:radial-gradient(circle at 38% 32%,#7a7a7a,#262626 58%,#101010);transform:rotate(var(--r,0deg)) scale(1.04)}
+.bb.ghost:not(.shd){background:radial-gradient(circle,rgba(70,70,70,.28),rgba(70,70,70,.08) 75%)}
+.sfoot{display:flex;justify-content:space-between;align-items:center;font-size:2.1cqw;color:#3b484d;flex:none}
+.sfoot .bar-c{width:22cqw;height:4cqw}
+.sfoot em{font-style:normal;color:var(--teal-deep);font-weight:600}
+/* hud */
+.hud{position:relative;z-index:6;flex:none;display:flex;align-items:center;justify-content:center;gap:12px 18px;flex-wrap:wrap;padding:9px max(14px,env(safe-area-inset-left,0px)) calc(9px + env(safe-area-inset-bottom,0px));background:rgba(12,16,18,.94);border-top:1px solid rgba(255,255,255,.12);color:#e9f1f1}
+.hud small{display:block;font-size:12px;opacity:.75}
+.hud b{font-size:21px;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;display:inline-block}
+.hud .tm2{background:var(--teal-deep);border-radius:8px;padding:3px 12px;text-align:center;min-width:110px}
+.hud .tm2.low{background:#7a2a1f}
+.hud .tm2.low b{color:#ffd0c7}
+.hud .cn{text-align:center;min-width:74px}
+.hb{background:rgba(255,255,255,.09);color:#e9f1f1;border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:7px 14px;font-size:15px;min-height:42px}
+.hb:hover{background:rgba(255,255,255,.18)}
+.hb[aria-pressed="true"]{background:#ffd666;color:#1b1b1b;border-color:#ffd666;font-weight:700}
+.hgrp{display:flex;gap:6px;align-items:center}
+.pg{font-variant-numeric:tabular-nums;min-width:56px;text-align:center;font-size:15px}
+.hb.sub{background:var(--teal);border-color:var(--teal);font-weight:700;padding-inline:20px}
+.hb.sub.confirm{background:var(--alert);border-color:var(--alert)}
+.vtabs{display:none}
+.dshade{position:absolute;top:0;bottom:0;left:0;width:34%;opacity:0;pointer-events:none;z-index:5;background:linear-gradient(90deg,transparent,rgba(8,10,12,.55) 40%,rgba(8,10,12,.55) 60%,transparent);filter:blur(8px)}
+.desk:not([hidden]) ~ .caption{bottom:calc(env(safe-area-inset-bottom,0px) + 104px)}
+.dnote{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);transform:translateX(-50%);z-index:45;background:rgba(15,20,22,.94);color:#fff;border-radius:10px;padding:9px 16px;font-size:15px;max-width:min(92vw,520px);text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.dnote.show{opacity:1}
+@media (max-width:860px),(max-aspect-ratio:1/1){
+  .desk{overflow:auto;display:block}
+  .stage{display:block;padding:64px max(12px,env(safe-area-inset-left,0px)) 160px}
+  .deskwrap{width:100%;aspect-ratio:auto;container-type:normal;background:#c79a68 url(assets/desk.webp) center/cover;border-radius:14px;padding:14px 10px 18px}
+  .dimg,.tool{display:none}
+  .bk,.sh{position:relative;left:auto;right:auto;top:auto;width:min(100%,560px);margin:0 auto;transform:none}
+  .deskwrap[data-view="booklet"] .sh{display:none}
+  .deskwrap[data-view="sheet"] .bk{display:none}
+  .paper{aspect-ratio:auto}
+  .bpage{min-height:128cqw}
+  .bin{position:relative;inset:auto;min-height:128cqw;font-size:4.5cqw;padding:6cqw 6cqw 12cqw}
+  .bq .no{width:7.4cqw;height:7.4cqw;font-size:4cqw}
+  .bopts{font-size:4.2cqw}
+  .bh{font-size:3.6cqw}.bh b{font-size:6cqw}
+  .bsec{font-size:3.8cqw}
+  .bfoot{font-size:3.4cqw}
+  .cov h3{font-size:7.5cqw}.cov .meta,.cov ul{font-size:4.2cqw}
+  .sheet{--bs:6.3cqw;--rh:8.4cqw;--fs:3.4cqw}
+  .sin{position:relative;inset:auto;padding:5cqw 6cqw 4cqw}
+  .tm{display:none}
+  .sh-top{grid-template-columns:1fr}
+  .idb{display:none}
+  .sh-h .lg{font-size:11cqw}.sh-h .tt b{font-size:4.2cqw}.sh-h .tt span{font-size:3.2cqw}
+  .fl p{font-size:3.4cqw}.fl p i{font-size:4cqw;min-height:5cqw}
+  .ins{font-size:3.1cqw}.ins b{font-size:3.6cqw}.ex s{width:4cqw;height:4cqw;font-size:3cqw}
+  .idb h5,.area h5{font-size:3.6cqw}
+  .idc .bx{width:5.2cqw;height:4.6cqw;font-size:3cqw;line-height:4.2cqw}
+  .idg .bb{--bs:3.9cqw}
+  .cols{grid-template-columns:1fr;gap:0}
+  .col.unused{display:none}
+  .col{border-left:0}
+  .rw .n{width:6cqw;font-size:3.6cqw}
+  .rw{gap:2.6cqw;padding:0 2cqw}
+  .bb{font-size:3.2cqw}
+  .sfoot{font-size:3.2cqw}
+  .hud{position:fixed;left:0;right:0;bottom:0;z-index:40;gap:8px 12px}
+  .vtabs{display:flex;gap:6px;flex:1 1 auto}
+  .vtabs .hb{flex:1}
+  .hud .cn{display:none}
+  .hud{gap:6px 8px;padding-top:7px}
+  .hud .tm2{order:1;min-width:0;padding:2px 12px;display:flex;align-items:baseline;gap:8px}
+  .hud .tm2 small{display:inline}
+  .hud .tm2 b{font-size:18px}
+  .hb.sub{order:2;flex:1;padding-inline:10px}
+  .hud .tools{order:3}
+  .vtabs{order:4}
+  .hud .nav{order:5;width:100%;justify-content:center}
+  .hb{min-height:38px;padding:5px 10px;font-size:14px}
+  .desk[data-view="sheet"] .hud .nav{display:none}
+  .desk:not([hidden]) ~ .caption{bottom:calc(env(safe-area-inset-bottom,0px) + 150px)}
+  .tool.pen,.tool.pencil,.tool.eraser{display:none}
+  .dnote{bottom:calc(env(safe-area-inset-bottom,0px) + 170px)}
+}
+@media (prefers-reduced-motion:reduce){.bpage{animation:none}}
+
 /* ---------- Phones and tall windows ---------- */
 @media (max-width:860px),(max-aspect-ratio:1/1){
   body{display:block;height:auto;min-height:100dvh}
@@ -232,6 +390,28 @@ p.lead{margin:6px 0 0;font-size:17px;line-height:1.7;color:var(--ink-2);max-widt
     </div>
     <div class="shade" id="shade"></div>
   </div>
+  <div class="desk" id="desk" hidden data-cur="pencil" data-view="booklet">
+    <div class="stage" id="stage">
+      <div class="deskwrap" id="deskwrap" data-view="booklet">
+        <img class="dimg" src="assets/desk.webp" alt="">
+        <button class="tool pen" type="button" data-tool="pen" aria-label="قلم حبر أزرق" title="قلم حبر"></button>
+        <button class="tool pencil" type="button" data-tool="pencil" aria-label="قلم رصاص" title="قلم رصاص"></button>
+        <button class="tool eraser" type="button" data-tool="eraser" aria-label="ممحاة" title="ممحاة"></button>
+        <section class="bk" aria-label="كتيّب الأسئلة"><div class="paper bpage" id="bpage"><div class="bin" id="bin"></div><canvas class="bcv" id="bcv" aria-label="مساحة الكتابة على الكتيّب"></canvas></div></section>
+        <section class="sh" aria-label="ورقة التظليل"><div class="paper sheet" id="sheet"></div></section>
+      </div>
+    </div>
+    <div class="dshade" id="dshade"></div>
+    <div class="hud" id="hud">
+      <div class="tm2" id="pTbox"><small>الوقت المتبقي</small><b id="pT">--:--</b></div>
+      <div class="cn"><small>المُظلَّل</small><b id="pC">0/0</b></div>
+      <div class="hgrp tools" role="group" aria-label="الأدوات"><button class="hb" type="button" data-tool="pencil" aria-pressed="true">قلم رصاص</button><button class="hb" type="button" data-tool="pen" aria-pressed="false">قلم حبر</button><button class="hb" type="button" data-tool="eraser" aria-pressed="false">ممحاة</button></div>
+      <div class="hgrp nav"><button class="hb" id="pPrev" type="button">الصفحة السابقة</button><span class="pg" id="pPg">1 / 1</span><button class="hb" id="pNext" type="button">الصفحة التالية</button></div>
+      <div class="vtabs"><button class="hb" type="button" data-view="booklet" aria-pressed="true">ورقة الأسئلة</button><button class="hb" type="button" data-view="sheet" aria-pressed="false">ورقة التظليل</button></div>
+      <button class="hb sub" id="pSub" type="button">تسليم الورقة</button>
+    </div>
+    <div class="dnote" id="dnote" role="status" aria-live="polite"></div>
+  </div>
 
   <button class="snd" id="snd" type="button" aria-pressed="true">الصوت: يعمل</button>
   <div class="caption" id="cap" role="status" aria-live="polite"><b>المراقب</b><span id="capTxt"></span></div>
@@ -247,11 +427,11 @@ const TABLE = 14;
 /* Paste the published Apps Script web-app URL here to turn on result emails. Empty keeps the email panel as a preview only. */
 const MAIL_ENDPOINT = '';
 const EXAMS = [
-  {id:'qudrat', title:'القدرات العامة', desc:'كمي ولفظي، بنفس إيقاع الاختبار على الحاسب.', banks:['qudrat']},
-  {id:'tahsili', title:'التحصيلي', desc:'المسار العلمي: اختر مادة الرياضيات أو الفيزياء.', banks:['tahsili-math','tahsili-physics']}
+  {id:'qudrat', title:'القدرات العامة', desc:'كمي ولفظي، محوسب أو ورقي بنفس أجواء القاعة.', banks:['qudrat']},
+  {id:'tahsili', title:'التحصيلي', desc:'المسار العلمي: الرياضيات أو الفيزياء، محوسب أو ورقي.', banks:['tahsili-math','tahsili-physics']}
 ];
 const BANKS = {};
-const S = {email:'', last:null, phase:'lobby', exam:null, bankId:null, mode:'full', name:'', bank:null, Q:[], i:0, ans:[], flags:[], timedOut:[], spent:[], sound:true, qEnd:0, tEnd:0, t0:0, per:75, total:0, w5:false, w1:false, busy:false, strokesOk:true};
+const S = {email:'', last:null, phase:'lobby', exam:null, bankId:null, mode:'full', name:'', bank:null, Q:[], i:0, ans:[], flags:[], timedOut:[], spent:[], sound:true, qEnd:0, tEnd:0, t0:0, per:75, total:0, w5:false, w1:false, busy:false, strokesOk:true, len:20, dbl:[]};
 const T = {};
 let tickId = null, el = {};
 
@@ -314,9 +494,25 @@ function startAmbient(){
 }
 function stopAmbient(){ if (ambient) { try { ambient.stop(); } catch(e){} ambient = null; } }
 const tap = (gain = .5) => play('tap', {gain, fade: .005});
+let noiseBuf = null;
+function scratch(o = {}){
+  if (!actx || !S.sound) return;
+  if (!noiseBuf) { noiseBuf = actx.createBuffer(1, actx.sampleRate, actx.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+  const t = actx.currentTime, dur = o.dur || .32, v = o.gain || .1;
+  const s = actx.createBufferSource(); s.buffer = noiseBuf; s.loop = true;
+  const f = actx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = o.f || 4200; f.Q.value = .7;
+  const g = actx.createGain(); g.gain.setValueAtTime(0, t);
+  const n = Math.max(2, Math.round(dur / .09));
+  for (let k = 0; k < n; k++) g.gain.linearRampToValueAtTime(v * (k % 2 ? .45 : 1) * (.7 + Math.random() * .5), t + (k + .5) * dur / n);
+  g.gain.linearRampToValueAtTime(0, t + dur);
+  s.connect(f); f.connect(g);
+  if (actx.createStereoPanner) { const p = actx.createStereoPanner(); p.pan.value = o.pan || 0; g.connect(p); p.connect(master); } else g.connect(master);
+  s.start(t, Math.random() * .5); s.stop(t + dur + .05);
+}
 
 function typing(){
   if (S.phase !== 'run' && S.phase !== 'practice') return;
+  if (S.mode === 'paper') { scratch({dur:.5 + Math.random() * .8, gain:.035 + Math.random() * .03, f:3600 + Math.random() * 1400, pan:pm()}); T.typing = setTimeout(typing, 1800 + Math.random() * 3800); return; }
   play('key' + (1 + Math.floor(Math.random() * 4)), {dur: 2.5 + Math.random() * 3.5, rand: true, gain: .3 + Math.random() * .2, pan: pm(), fade: .25});
   T.typing = setTimeout(typing, 3500 + Math.random() * 5500);
 }
@@ -352,12 +548,12 @@ function walk(){
   S.busy = true;
   const dir = Math.random() < .5 ? 1 : -1, dur = 7.5;
   play('steps', {dur, rand: true, gain:.95, pan:-.85 * dir, pan2:.85 * dir, fade:.8});
-  const sh = $('#shade');
+  const sh = $(S.mode === 'paper' ? '#dshade' : '#shade');
   const kf = reduce ? [{opacity:0},{opacity:.7},{opacity:0}]
     : (dir === 1 ? [{transform:'translateX(-110%)',opacity:0},{opacity:1,offset:.15},{opacity:1,offset:.85},{transform:'translateX(300%)',opacity:0}]
                  : [{transform:'translateX(300%)',opacity:0},{opacity:1,offset:.15},{opacity:1,offset:.85},{transform:'translateX(-110%)',opacity:0}]);
   try { sh.animate(kf, {duration:dur * 1000, easing:'linear'}); } catch(e){}
-  if (Math.random() < .75) setTimeout(() => { if (S.phase === 'run') say(['p5','p6','p7'][Math.floor(Math.random() * 3)]); }, dur * 450);
+  if (Math.random() < .75) setTimeout(() => { if (S.phase === 'run') say((S.mode === 'paper' ? ['p6','p7'] : ['p5','p6','p7'])[Math.floor(Math.random() * (S.mode === 'paper' ? 2 : 3))]); }, dur * 450);
   setTimeout(() => { S.busy = false; }, dur * 1000 + 300);
   T.walk = setTimeout(walk, 42000 + Math.random() * 36000);
 }
@@ -371,10 +567,23 @@ async function loadBank(id){
   return (BANKS[id] = await r.json());
 }
 
+const nq = b => Math.min(S.len || 1e9, b.questions.length);
+const MODES = {full:'محاكاة محوسبة', paper:'اختبار ورقي', practice:'تدريب'};
+function subset(all, n){
+  if (!n || n >= all.length) return all.slice();
+  const idx = all.map((_, i) => i), rnd = (a, k) => a.slice().sort(() => Math.random() - .5).slice(0, k);
+  const secs = [...new Set(all.map(q => q.sec))]; let chosen = [];
+  if (secs.length <= 3) {
+    let left = n;
+    secs.forEach((s, gi) => { const ids = idx.filter(i => all[i].sec === s); const k = gi === secs.length - 1 ? left : Math.min(ids.length, Math.round(n * ids.length / all.length)); chosen.push(...rnd(ids, k)); left -= k; });
+  } else chosen = rnd(idx, n);
+  return chosen.sort((a, b) => a - b).map(i => all[i]);
+}
+
 /* ---------- lobby screens ---------- */
 const lobby = $('#lobby'), body = $('#lobbyBody');
 function topbar(back){
-  return '<div class="top"><div class="brand"><span class="logo">نبع</span><span>قاعة الاختبار</span></div>' + (back ? '<button class="back" type="button" data-act="' + back + '">رجوع</button>' : '') + '</div>';
+  return '<div class="top"><div class="brand"><span class="logo">فهم</span><span>قاعة الاختبار</span></div>' + (back ? '<button class="back" type="button" data-act="' + back + '">رجوع</button>' : '') + '</div>';
 }
 function showLobby(html, dark){
   lobby.hidden = false; lobby.classList.toggle('dark', !!dark);
@@ -389,15 +598,15 @@ function viewHome(){
   const cards = EXAMS.map(e => {
     const bs = e.banks.map(b => BANKS[b]).filter(Boolean);
     const chips = e.id === 'qudrat'
-      ? '<span class="chip">' + bs[0].questions.length + ' أسئلة</span><span class="chip">' + bs[0].per + ' ثانية لكل سؤال</span>'
-      : '<span class="chip">الرياضيات</span><span class="chip">الفيزياء</span><span class="chip">' + bs[0].per + ' ثانية لكل سؤال</span>';
+      ? '<span class="chip">' + bs[0].questions.length + ' سؤالاً</span><span class="chip">محوسب وورقي</span>'
+      : '<span class="chip">الرياضيات</span><span class="chip">الفيزياء</span><span class="chip">' + bs[0].questions.length + ' سؤالاً لكل مادة</span>';
     return '<button class="xcard" type="button" data-act="pick" data-exam="' + e.id + '"><span class="t">' + e.title + '</span><span class="d">' + e.desc + '</span><span class="meta">' + chips + '</span></button>';
   }).join('');
   const list = hist.length
-    ? '<ul class="hist">' + hist.map(h => '<li><span>' + esc(h.title) + ' <small>· ' + (h.mode === 'full' ? 'محاكاة كاملة' : 'تدريب') + '</small></span><span><b>' + h.score + ' / ' + h.total + '</b> <small>' + new Date(h.ts).toLocaleDateString('ar-SA') + '</small></span></li>').join('') + '</ul>'
+    ? '<ul class="hist">' + hist.map(h => '<li><span>' + esc(h.title) + ' <small>· ' + (MODES[h.mode] || 'تدريب') + '</small></span><span><b>' + h.score + ' / ' + h.total + '</b> <small>' + new Date(h.ts).toLocaleDateString('ar-SA') + '</small></span></li>').join('') + '</ul>'
     : '<p class="empty">لم تدخل أي اختبار بعد. ابدأ بمحاكاة كاملة لتعرف مستواك، وستظهر هنا نتائجك.</p>';
   showLobby(topbar() +
-    '<div><h1 class="h">اجلس في مقصورتك وجرّب الاختبار قبل يومه</h1><p class="lead">قاعة اختبار حاسب بأصواتها ومراقبها وعدّادها. اختر الاختبار الذي تريد التدرّب عليه.</p></div>' +
+    '<div><h1 class="h">اجلس في مقصورتك وجرّب الاختبار قبل يومه</h1><p class="lead">قاعة اختبار بأصواتها ومراقبها وعدّادها، تجلس فيها أمام شاشة الحاسب أو على طاولة الاختبار الورقي. اختر الاختبار الذي تريد التدرّب عليه.</p></div>' +
     '<div class="cards">' + cards + '</div>' +
     '<section class="panel"><h2>آخر محاولاتك</h2>' + list + '</section>');
 }
@@ -405,15 +614,20 @@ function viewHome(){
 function viewSetup(){
   const e = S.exam, multi = e.banks.length > 1;
   if (!S.bankId) S.bankId = e.banks[0];
-  const b = BANKS[S.bankId], n = b.questions.length, total = n * b.per;
+  const b = BANKS[S.bankId], all = b.questions.length, n = nq(b), total = n * b.per;
   const subj = multi ? '<div><p class="label">المادة</p><div class="choices" role="radiogroup" aria-label="المادة">' +
     e.banks.map(id => '<button class="choice" type="button" role="radio" aria-checked="' + (id === S.bankId) + '" data-act="bank" data-id="' + id + '"><b>' + BANKS[id].title.replace('التحصيلي: ', '') + '</b><span>' + BANKS[id].questions.length + ' سؤالاً، المسار العلمي</span></button>').join('') + '</div></div>' : '';
+  const lens = [10, 20].filter(x => x < all).concat([0]);
+  const lenHtml = '<div><p class="label">عدد الأسئلة</p><div class="choices" style="grid-template-columns:repeat(' + lens.length + ',minmax(0,1fr))" role="radiogroup" aria-label="عدد الأسئلة">' +
+    lens.map(x => '<button class="choice" type="button" role="radio" aria-checked="' + (x ? S.len === x : (!S.len || S.len >= all)) + '" data-act="len" data-len="' + x + '"><b>' + (x ? x + ' أسئلة' : 'كل الأسئلة') + '</b><span>' + (x ? longTime(x * b.per) : all + ' سؤالاً · ' + longTime(all * b.per)) + '</span></button>').join('') + '</div></div>';
+  const mc = (m, t, d) => '<button class="choice" type="button" role="radio" aria-checked="' + (S.mode === m) + '" data-act="mode" data-mode="' + m + '"><b>' + t + '</b><span>' + d + '</span></button>';
   showLobby(topbar('home') +
     '<div><h1 class="h">' + e.title + '</h1><p class="lead">اختر طريقة الدخول إلى القاعة.</p></div>' + subj +
-    '<div><p class="label">الوضع</p><div class="choices" role="radiogroup" aria-label="الوضع">' +
-    '<button class="choice" type="button" role="radio" aria-checked="' + (S.mode === 'full') + '" data-act="mode" data-mode="full"><b>محاكاة كاملة</b><span>مؤقت لكل سؤال ومؤقت للاختبار كله، ومراقب يمر خلفك، وأصوات القاعة.</span></button>' +
-    '<button class="choice" type="button" role="radio" aria-checked="' + (S.mode === 'practice') + '" data-act="mode" data-mode="practice"><b>تدريب</b><span>بدون ضغط وقت ولا مراقب. تبقى أصوات القاعة والسبورة، وتراجع إجاباتك في النهاية.</span></button></div></div>' +
-    '<p class="summary">' + n + ' سؤالاً' + (S.mode === 'full' ? ' · ' + b.per + ' ثانية لكل سؤال · ' + longTime(total) + ' للاختبار كاملاً' : ' · بدون حد للوقت') + '</p>' +
+    '<div><p class="label">الوضع</p><div class="choices" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))" role="radiogroup" aria-label="الوضع">' +
+    mc('full', 'محاكاة محوسبة', 'شاشة حاسب وسبورة LCD، مؤقت لكل سؤال وللاختبار كله، ومراقب يمر خلفك.') +
+    mc('paper', 'اختبار ورقي', 'كتيّب أسئلة وورقة تظليل على الطاولة، بقلم رصاص وممحاة، ووقت كلي واحد.') +
+    mc('practice', 'تدريب', 'بدون ضغط وقت ولا مراقب. تراجع إجاباتك وشرحها في النهاية.') + '</div></div>' + lenHtml +
+    '<p class="summary">' + n + ' سؤالاً' + (S.mode === 'practice' ? ' · بدون حد للوقت' : (S.mode === 'paper' ? ' · وقت كلي ' + longTime(total) : ' · ' + b.per + ' ثانية لكل سؤال · ' + longTime(total) + ' للاختبار كاملاً')) + '</p>' +
     '<button class="cta" type="button" data-act="checkin">متابعة</button>');
 }
 
@@ -421,7 +635,7 @@ function viewCheckin(){
   const b = BANKS[S.bankId];
   showLobby(topbar('setup') +
     '<div><h1 class="h">تسجيل الدخول</h1><p class="lead">اكتب اسمك كما تريد أن يظهر في نتيجتك.</p></div>' +
-    '<div class="ticket"><div><h3>' + b.title + '</h3><p>' + (S.mode === 'full' ? 'محاكاة كاملة' : 'تدريب') + ' · ' + b.questions.length + ' سؤالاً</p></div><div class="tbl"><small>الطاولة</small><b>' + TABLE + '</b></div></div>' +
+    '<div class="ticket"><div><h3>' + b.title + '</h3><p>' + (MODES[S.mode] || 'تدريب') + ' · ' + nq(b) + ' سؤالاً</p></div><div class="tbl"><small>الطاولة</small><b>' + TABLE + '</b></div></div>' +
     '<div class="field"><label class="label" for="nm">اسم المترشح</label><input id="nm" type="text" maxlength="30" autocomplete="off" value="' + esc(S.name) + '" placeholder="الاسم"></div>' +
     '<p class="err" id="nmErr" hidden>اكتب اسمك للمتابعة.</p>' +
     '<div class="field"><label class="label" for="em">البريد الإلكتروني (اختياري)</label><input id="em" type="email" inputmode="email" dir="ltr" autocomplete="off" maxlength="80" value="' + esc(S.email) + '" placeholder="name@example.com" style="text-align:start"><p class="hintx">لإرسال ملخص نتيجتك إليك بعد الاختبار. لن يُستخدم لشيء آخر.</p></div>' +
@@ -440,8 +654,15 @@ function toRules(){
 
 let soundTested = false;
 function viewRules(){
-  const full = S.mode === 'full', b = BANKS[S.bankId], total = b.questions.length * b.per;
-  const rules = full ? [
+  const full = S.mode === 'full', paper = S.mode === 'paper', b = BANKS[S.bankId], total = nq(b) * b.per;
+  const rules = paper ? [
+    'مدة الاختبار ' + longTime(total) + ' وقتاً كلياً واحداً. لا ينتقل الكتيّب من تلقاء نفسه، فوزّع وقتك بنفسك.',
+    'اقلب صفحات الكتيّب بأزرار «الصفحة التالية» أو بالسهمين على لوحة المفاتيح.',
+    'اكتب وحلّ على الكتيّب مباشرة. القلم والممحاة في الحاوية أعلى الطاولة، أو من الأزرار أسفل الشاشة.',
+    'ظلّل إجاباتك في ورقة التظليل بقلم الرصاص فقط. حبر القلم الأزرق لا تقرؤه آلة التصحيح.',
+    'تظليل خيارين في السؤال نفسه يُحتسب خطأ. امسح بالممحاة ثم ظلّل من جديد.',
+    'سيمرّ المراقب خلفك بين وقت وآخر. عند انتهاء الوقت تُسلَّم الورقة تلقائياً، أو اضغط «تسليم الورقة» حين تنتهي.'
+  ] : full ? [
     'مدة الاختبار ' + longTime(total) + '، ولكل سؤال ' + b.per + ' ثانية ثم تنتقل الشاشة تلقائياً للسؤال التالي.',
     'لا تستطيع الرجوع إلى سؤال انتهى وقته، فاختر إجابتك قبل انتهاء العدّاد.',
     'يمكنك تعليم السؤال «للمراجعة» ليظهر في نتيجتك.',
@@ -487,19 +708,19 @@ function viewResults(reason){
   const best = Math.max(...hist.filter(h => h.key === S.bankId).map(h => h.pct));
   const verdict = pct >= 90 ? 'مستوى ممتاز، حافظ على هذا الإيقاع.' : pct >= 70 ? 'مستوى جيد جداً، راجع أخطاءك وستتحسن.' : pct >= 50 ? 'مستوى متوسط، التدريب على السرعة سيرفعه.' : 'تحتاج مراجعة القواعد ثم إعادة المحاولة.';
   const secs = {}; Q.forEach((q, i) => { const s = secs[q.sec] || (secs[q.sec] = {c:0, n:0}); s.n++; if (S.ans[i] === q.a) s.c++; });
-  const st = i => S.ans[i] == null ? {k:'none', t:S.timedOut[i] ? 'انتهى الوقت' : 'بلا إجابة'} : (S.ans[i] === Q[i].a ? {k:'ok', t:'صحيحة'} : {k:'bad', t:'خاطئة'});
+  const st = i => S.dbl[i] ? {k:'bad', t:'تظليل مزدوج'} : S.ans[i] == null ? {k:'none', t:S.timedOut[i] ? 'انتهى الوقت' : 'بلا إجابة'} : (S.ans[i] === Q[i].a ? {k:'ok', t:'صحيحة'} : {k:'bad', t:'خاطئة'});
   const weak = Object.keys(secs).filter(k => secs[k].c / secs[k].n < .6);
   S.last = {name:S.name, email:S.email, exam:b.title, mode:S.mode, score, total:n, pct, weak, secs:Object.keys(secs).map(k => ({sec:k, c:secs[k].c, n:secs[k].n})), seconds:used, ts:Date.now()};
   const mailPanel = '<section class="panel"><h2>ملخص النتيجة على بريدك</h2>' +
     '<div class="mail"><div class="mh"><span>إلى: ' + (S.email ? esc(S.email) : 'بريدك (لم تكتبه عند تسجيل الدخول)') + '</span><b>نتيجتك في ' + esc(b.title) + ': ' + score + ' من ' + n + '</b></div>' +
     '<div class="mb">مرحباً ' + esc(S.name) + '،<br>حصلت على <b>' + score + ' من ' + n + '</b> (' + pct + '%) في ' + esc(b.title) + '.' +
     (weak.length ? '<br>المواضيع التي تحتاج مراجعة:<ul>' + weak.map(k => '<li>' + k + '</li>').join('') + '</ul>' : '<br>لا توجد مواضيع ضعيفة في هذه المحاولة، أحسنت.') +
-    'التوصية: أعد الاختبار بعد مراجعة الأسئلة التي أخطأت فيها.<br>نبع · قاعة الاختبار</div></div>' +
+    'التوصية: أعد الاختبار بعد مراجعة الأسئلة التي أخطأت فيها.<br>فهم · قاعة الاختبار</div></div>' +
     '<div class="row2" style="margin-top:12px"><button class="ghost" type="button" id="mailBtn" data-act="sendmail"' + (MAIL_ENDPOINT && S.email ? '' : ' disabled') + '>إرسال الملخص إلى بريدي</button></div>' +
     '<p class="note" id="mailNote">' + (MAIL_ENDPOINT ? (S.email ? 'سيُرسل الملخص إلى البريد الذي كتبته.' : 'اكتب بريدك عند تسجيل الدخول في المحاولة القادمة لتستلم الملخص.') : 'الإرسال غير مفعّل في هذه النسخة. هذا شكل الرسالة التي ستصلك عند تفعيله.') + '</p></section>';
   showLobby(topbar() +
     '<div><h1 class="h">' + (reason === 'time' ? 'انتهى وقت الاختبار. ' : '') + 'نتيجتك يا ' + esc(S.name) + '</h1><p class="lead">' + verdict + '</p></div>' +
-    '<div class="stats"><div class="stat"><small>الدرجة</small><b>' + score + ' / ' + n + '</b></div><div class="stat"><small>' + (S.mode === 'full' ? 'الوقت المستخدم' : 'مدة التدريب') + '</small><b>' + fmt(used) + '</b></div><div class="stat"><small>أفضل نتيجة لك</small><b>' + best + '%</b></div></div>' +
+    '<div class="stats"><div class="stat"><small>الدرجة</small><b>' + score + ' / ' + n + '</b></div><div class="stat"><small>' + (S.mode === 'practice' ? 'مدة التدريب' : 'الوقت المستخدم') + '</small><b>' + fmt(used) + '</b></div><div class="stat"><small>أفضل نتيجة لك</small><b>' + best + '%</b></div></div>' +
     '<section class="panel"><h2>أداؤك حسب الموضوع</h2><div class="bars">' + Object.keys(secs).map(k => '<div class="bar-row"><span>' + k + '</span><span class="track"><i style="width:' + Math.round(secs[k].c / secs[k].n * 100) + '%"></i></span><b>' + secs[k].c + ' / ' + secs[k].n + '</b></div>').join('') + '</div></section>' +
     '<section class="panel"><h2>مراجعة الأسئلة</h2><div class="rev">' + Q.map((q, i) => {
       const s = st(i), a = S.ans[i];
@@ -525,7 +746,7 @@ const scr = $('#screen');
 function viewQuestion(){
   const q = S.Q[S.i], n = S.Q.length, last = S.i === n - 1, full = S.mode === 'full';
   scr.innerHTML =
-    '<header class="bar"><div class="brandrow"><span class="logo">نبع</span><span class="exam">' + esc(S.bank.title) + ' · ' + esc(S.name) + '</span></div>' +
+    '<header class="bar"><div class="brandrow"><span class="logo">فهم</span><span class="exam">' + esc(S.bank.title) + ' · ' + esc(S.name) + '</span></div>' +
     '<div class="clock" id="clock"><small>' + (full ? 'الوقت المتبقي' : 'وضع التدريب') + '</small>' + (full ? '<b id="tAll">' + fmt(S.total) + '</b>' : '') + '</div></header>' +
     '<div class="sub" id="sub"><span>السؤال <b>' + (S.i + 1) + '</b> من ' + n + ' · ' + q.sec + '</span>' + (full ? '<span class="qt"><span id="tQ">' + S.per + '</span> ث</span>' : '') + '</div>' +
     (full ? '<div class="meter" id="meter"><i id="mBar"></i></div>' : '') +
@@ -539,11 +760,11 @@ function viewQuestion(){
   el = {tAll:$('#tAll'), tQ:$('#tQ'), bar:$('#mBar'), meter:$('#meter'), sub:$('#sub'), clock:$('#clock')};
 }
 function viewDone(){
-  scr.innerHTML = '<header class="bar"><div class="brandrow"><span class="logo">نبع</span><span class="exam">' + esc(S.bank.title) + '</span></div></header><div class="done-screen"><b>تم تسليم اختبارك</b><span>جارٍ تجهيز النتيجة…</span></div>';
+  scr.innerHTML = '<header class="bar"><div class="brandrow"><span class="logo">فهم</span><span class="exam">' + esc(S.bank.title) + '</span></div></header><div class="done-screen"><b>تم تسليم اختبارك</b><span>جارٍ تجهيز النتيجة…</span></div>';
   el = {};
 }
 function viewIdle(){
-  scr.innerHTML = '<header class="bar"><div class="brandrow"><span class="logo">نبع</span><span class="exam">قاعة الاختبار</span></div></header><div class="done-screen"><b>في انتظار بدء الاختبار</b><span>الطاولة ' + TABLE + '</span></div>';
+  scr.innerHTML = '<header class="bar"><div class="brandrow"><span class="logo">فهم</span><span class="exam">قاعة الاختبار</span></div></header><div class="done-screen"><b>في انتظار بدء الاختبار</b><span>الطاولة ' + TABLE + '</span></div>';
   el = {};
 }
 
@@ -553,17 +774,18 @@ function startQ(){
   viewQuestion(); if (S.mode === 'full') tick();
 }
 async function begin(){
-  S.Q = S.bank.questions; S.per = S.bank.per; S.total = S.Q.length * S.per;
-  S.i = 0; S.ans = []; S.flags = []; S.timedOut = []; S.spent = []; S.w5 = false; S.w1 = false; S.busy = false;
+  S.Q = subset(S.bank.questions, S.len); S.per = S.bank.per; S.total = S.Q.length * S.per;
+  S.i = 0; S.ans = []; S.dbl = []; S.flags = []; S.timedOut = []; S.spent = []; S.w5 = false; S.w1 = false; S.busy = false;
   S.t0 = Date.now(); S.tEnd = S.t0 + S.total * 1000;
 }
 function startExam(){
   stopEvents(); stopAmbient();
   begin();
-  const full = S.mode === 'full';
+  const paper = S.mode === 'paper', full = S.mode === 'full' || paper;
+  room.hidden = paper; desk.hidden = !paper;
   S.phase = full ? 'run' : 'practice';
   startAmbient();
-  startQ();
+  if (paper) buildPaper(); else startQ();
   clearInterval(tickId); if (full) tickId = setInterval(tick, 200);
   if (full) { setTimeout(() => say('p1'), 400); T.walk = setTimeout(walk, 19000); }
   T.typing = setTimeout(typing, 1200);
@@ -590,7 +812,7 @@ function next(auto){
 }
 function finish(reason){
   const wasRun = S.phase === 'run';
-  S.phase = 'done'; clearInterval(tickId); stopEvents(); setPadUp(false);
+  S.phase = 'done'; clearInterval(tickId); stopEvents(); setPadUp(false); resetSub();
   viewDone();
   if (reason === 'time') say('p4');
   setTimeout(() => { stopAmbient(); viewResults(reason); }, reason === 'time' ? 3200 : 1800);
@@ -599,6 +821,13 @@ function tick(){
   if (S.phase !== 'run') return;
   const now = Date.now();
   const all = Math.max(0, Math.ceil((S.tEnd - now) / 1000));
+  if (S.mode === 'paper') {
+    hudTime(all);
+    if (!S.w5 && S.total > 420 && all <= 300 && all > 0) { S.w5 = true; say('p2'); }
+    if (!S.w1 && all <= 60 && all > 0) { S.w1 = true; say('p3'); }
+    if (all <= 0) finish('time');
+    return;
+  }
   const q = Math.max(0, Math.ceil((S.qEnd - now) / 1000));
   if (el.tAll) el.tAll.textContent = fmt(all);
   if (el.tQ) el.tQ.textContent = q;
@@ -690,6 +919,177 @@ window.addEventListener('resize', fit);
 mobile.addEventListener && mobile.addEventListener('change', () => { fit(); size(); });
 fit();
 
+/* ---------- paper mode ---------- */
+const desk = $('#desk'), room = $('#room'), deskwrap = $('#deskwrap'), bpage = $('#bpage'), bin = $('#bin'), bcv = $('#bcv'), bctx = bcv.getContext('2d'), sheetEl = $('#sheet'), dnote = $('#dnote');
+const PP = {tool:'pencil', page:0, pages:[], sheet:[], idsel:{}, pst:{}, conf:null, last:0};
+const strip = h => String(h).replace(/<[^>]*>/g, '');
+const lines = (h, per) => Math.max(1, Math.ceil(strip(h).length / per)) + (String(h).match(/<br>/g) || []).length;
+function paginate(){
+  const pages = []; let cur = [], used = 0; const CAP = 104;
+  S.Q.forEach((q, i) => {
+    const short = q.o.every(o => strip(o).length <= 14);
+    const optH = short ? 2 * 4.9 : q.o.reduce((s, o) => s + lines(o, 46) * 4.9, 0);
+    const h = lines(q.t, 44) * 5.7 + optH + 3 + (i === 0 || S.Q[i - 1].sec !== q.sec ? 6 : 0);
+    if (cur.length && used + h > CAP) { pages.push(cur); cur = []; used = 0; }
+    cur.push(i); used += h;
+  });
+  if (cur.length) pages.push(cur);
+  return pages;
+}
+function qHTML(i){
+  const q = S.Q[i], short = q.o.every(o => strip(o).length <= 14);
+  const sec = i === 0 || S.Q[i - 1].sec !== q.sec ? '<div class="bsec">' + q.sec + '</div>' : '';
+  return sec + '<div class="bq"><span class="no">' + (i + 1) + '</span><div><div class="tx">' + q.t + '</div><div class="bopts' + (short ? ' two' : '') + '">' +
+    q.o.map((o, k) => '<span><i>' + L[k] + ')</i><span>' + o + '</span></span>').join('') + '</div></div></div>';
+}
+function coverHTML(){
+  const b = S.bank;
+  return '<div class="cov"><div class="lg">فهم</div><h3>كتيّب الأسئلة</h3><div class="xm">' + esc(b.title) + '</div>' +
+    '<div class="meta"><span>المترشح: <b>' + esc(S.name) + '</b></span><span>عدد الأسئلة: <b>' + S.Q.length + '</b></span><span>الزمن: <b>' + longTime(S.total) + '</b></span><span>الطاولة: <b>' + TABLE + '</b></span></div>' +
+    '<ul><li>اكتب وحلّ على هذا الكتيّب كما تشاء بقلم الرصاص أو الحبر.</li><li>الإجابات تُظلَّل في ورقة التظليل بقلم الرصاص فقط.</li><li>اقلب الصفحة لتبدأ الأسئلة.</li></ul></div>';
+}
+function pageHTML(p){
+  return '<div class="bh"><span><b>فهم</b> · ' + esc(S.bank.title) + '</span><span>الصفحة ' + (p + 1) + '</span></div>' + PP.pages[p].map(qHTML).join('') + '<div class="bfoot">— ' + (p + 1) + ' —</div>';
+}
+function sheetHTML(){
+  const n = S.Q.length;
+  const cols = [0, 1, 2, 3].map(c => {
+    let rows = '';
+    for (let r = 0; r < 25; r++) {
+      const q = c * 25 + r, on = q < n;
+      rows += '<div class="rw' + (on ? '' : ' unused') + '" data-q="' + q + '"><span class="n">' + (q + 1) + '</span>' +
+        L.map((l, k) => '<button type="button" class="bb' + (on ? '' : ' off') + '" data-q="' + q + '" data-k="' + k + '" aria-label="السؤال ' + (q + 1) + ' الخيار ' + l + '"' + (on ? '' : ' tabindex="-1" disabled') + ' style="--r:' + (((q * 7 + k * 13) % 9) - 4) + 'deg">' + l + '</button>').join('') + '</div>';
+    }
+    return '<div class="col' + (c * 25 >= n ? ' unused' : '') + '">' + rows + '</div>';
+  }).join('');
+  const idc = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(c => '<div class="idc"><span class="bx" data-c="' + c + '"></span>' +
+    [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => '<button type="button" class="bb id" data-c="' + c + '" data-d="' + d + '" aria-label="خانة ' + (c + 1) + ' الرقم ' + d + '" style="--r:' + (((c * 5 + d * 11) % 9) - 4) + 'deg">' + d + '</button>').join('') + '</div>').join('');
+  return '<i class="tm l"></i><i class="tm r"></i><div class="sin">' +
+    '<header class="sh-h"><div class="lg">فهم</div><div class="tt"><b>نموذج إجابة</b><span>' + esc(S.bank.title) + ' · نسخة تجريبية</span></div><div class="bar-c"></div></header>' +
+    '<div class="sh-top"><div><div class="fl"><p>الاسم:<i>' + esc(S.name) + '</i></p><p>رقم السجل المدني / الهوية:<i></i></p><p>رقم المشترك:<i></i></p><p>رقم النموذج:<i></i></p></div>' +
+    '<div class="ins" style="margin-top:2cqw"><b>تعليمات التظليل</b><ul><li>ظلّل الدائرة كاملة بقلم الرصاص.</li><li>لتغيير إجابتك امسح التظليل بالممحاة ثم ظلّل من جديد.</li></ul><div class="ex"><s class="ok"></s><s>×</s><s>✓</s><span>الأول فقط صحيح</span></div></div></div>' +
+    '<div class="idb"><h5>رقم السجل المدني</h5><div class="idg">' + idc + '</div></div></div>' +
+    '<section class="area"><h5>منطقة تظليل الإجابات</h5><div class="cols">' + cols + '</div></section>' +
+    '<footer class="sfoot"><span>ملاحظة: استخدم قلم الرصاص للتظليل. <em>التظليل المزدوج يُحتسب خطأ.</em></span><div class="bar-c"></div></footer></div>';
+}
+function renderPage(flip){
+  const total = PP.pages.length + 1;
+  bin.innerHTML = PP.page === 0 ? coverHTML() : pageHTML(PP.page - 1);
+  $('#pPg').textContent = (PP.page + 1) + ' / ' + total;
+  $('#pPrev').disabled = PP.page === 0; $('#pNext').disabled = PP.page === total - 1;
+  if (flip) {
+    bpage.style.animation = 'none'; void bpage.offsetWidth; bpage.style.animation = '';
+    play('paper' + (1 + Math.floor(Math.random() * 3)), {gain:.55, dur:.9, fade:.05});
+  }
+  bsize();
+}
+function turn(d){
+  if (!live() || S.mode !== 'paper') return;
+  const t = Math.min(PP.pages.length, Math.max(0, PP.page + d));
+  if (t === PP.page) return;
+  PP.page = t; renderPage(true);
+}
+/* annotation canvas on the booklet */
+function bsize(){
+  const d = Math.min(window.devicePixelRatio || 1, 2);
+  bcv.width = Math.max(1, Math.round(bpage.offsetWidth * d)); bcv.height = Math.max(1, Math.round(bpage.offsetHeight * d));
+  bredraw();
+}
+function seg(s, from){
+  const W = bcv.width, H = bcv.height, p = s.p;
+  bctx.lineCap = 'round'; bctx.lineJoin = 'round';
+  if (s.t === 'eraser') { bctx.globalCompositeOperation = 'destination-out'; bctx.lineWidth = W / 16; bctx.strokeStyle = '#000'; }
+  else { bctx.globalCompositeOperation = 'source-over'; bctx.lineWidth = s.t === 'pen' ? W / 210 : W / 250; bctx.strokeStyle = s.t === 'pen' ? '#1f48c4' : 'rgba(58,60,64,.88)'; }
+  bctx.beginPath(); bctx.moveTo(p[from][0] * W, p[from][1] * H);
+  if (p.length === 1) bctx.lineTo(p[0][0] * W + .1, p[0][1] * H); else for (let k = from + 1; k < p.length; k++) bctx.lineTo(p[k][0] * W, p[k][1] * H);
+  bctx.stroke();
+}
+function bredraw(){
+  bctx.globalCompositeOperation = 'source-over'; bctx.clearRect(0, 0, bcv.width, bcv.height);
+  (PP.pst[PP.page] || []).forEach(s => seg(s, 0));
+  bctx.globalCompositeOperation = 'source-over';
+}
+let bdraw = null;
+const bpt = e => { const r = bcv.getBoundingClientRect(); return [clamp((e.clientX - r.left) / r.width), clamp((e.clientY - r.top) / r.height)]; };
+bcv.addEventListener('pointerdown', e => {
+  if (!live()) return;
+  e.preventDefault(); try { bcv.setPointerCapture(e.pointerId); } catch(_){}
+  bdraw = {t:PP.tool, p:[bpt(e)]}; (PP.pst[PP.page] || (PP.pst[PP.page] = [])).push(bdraw); seg(bdraw, 0);
+  if (PP.tool === 'eraser') scratch({dur:.3, gain:.1, f:1700}); else scratch({dur:.28, gain:.07, f:3900});
+  PP.last = Date.now();
+});
+bcv.addEventListener('pointermove', e => {
+  if (!bdraw) return;
+  bdraw.p.push(bpt(e)); seg(bdraw, bdraw.p.length - 2);
+  const n = Date.now();
+  if (n - PP.last > 260) { PP.last = n; scratch(bdraw.t === 'eraser' ? {dur:.3, gain:.09, f:1700} : {dur:.26, gain:.06, f:3900}); }
+});
+const bend = () => { bdraw = null; };
+bcv.addEventListener('pointerup', bend); bcv.addEventListener('pointercancel', bend);
+if (window.ResizeObserver) new ResizeObserver(bsize).observe(bpage);
+
+/* tools, hud */
+function setTool(t){
+  PP.tool = t; desk.dataset.cur = t;
+  desk.querySelectorAll('[data-tool]').forEach(b => { if (b.classList.contains('tool')) b.classList.toggle('sel', b.dataset.tool === t); else b.setAttribute('aria-pressed', b.dataset.tool === t); });
+}
+let noteT = null;
+function note(t){ dnote.textContent = t; dnote.classList.add('show'); clearTimeout(noteT); noteT = setTimeout(() => dnote.classList.remove('show'), 2800); }
+const marked = () => PP.sheet.filter(r => r && r.length).length;
+function hudCount(){ $('#pC').textContent = marked() + '/' + S.Q.length; }
+function hudTime(all){ $('#pT').textContent = fmt(all); $('#pTbox').classList.toggle('low', all <= 60); }
+function setView(v){
+  deskwrap.dataset.view = v; desk.dataset.view = v;
+  desk.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === v));
+  desk.scrollTop = 0; bsize();
+}
+function syncRow(q){
+  const row = PP.sheet[q] || [];
+  S.ans[q] = row.length === 1 ? row[0] : null; S.dbl[q] = row.length > 1;
+  const rw = sheetEl.querySelector('.rw[data-q="' + q + '"]'); if (rw) rw.classList.toggle('dup', row.length > 1);
+  hudCount();
+}
+sheetEl.addEventListener('click', e => {
+  const b = e.target.closest('.bb'); if (!b || !live() || S.mode !== 'paper' || b.classList.contains('off')) return;
+  if (PP.tool === 'pen') { note('استخدم قلم الرصاص للتظليل. حبر القلم الأزرق لا تقرؤه آلة التصحيح.'); return; }
+  if (b.classList.contains('id')) {
+    const c = b.dataset.c, same = sheetEl.querySelectorAll('.bb.id[data-c="' + c + '"]');
+    if (PP.tool === 'eraser') { if (b.classList.contains('shd')) { b.classList.remove('shd'); b.classList.add('ghost'); scratch({dur:.3, gain:.1, f:1700}); } }
+    else { same.forEach(x => x.classList.remove('shd')); b.classList.add('shd'); b.classList.remove('ghost'); scratch({dur:.3, gain:.09, f:3800}); }
+    const box = sheetEl.querySelector('.bx[data-c="' + c + '"]'); const on = sheetEl.querySelector('.bb.id.shd[data-c="' + c + '"]'); if (box) box.textContent = on ? on.dataset.d : '';
+    return;
+  }
+  const q = +b.dataset.q, k = +b.dataset.k, row = PP.sheet[q] || (PP.sheet[q] = []), at = row.indexOf(k);
+  if (PP.tool === 'eraser') {
+    if (at > -1) { row.splice(at, 1); b.classList.remove('shd'); b.classList.add('ghost'); scratch({dur:.35, gain:.11, f:1700}); }
+  } else if (at === -1) {
+    row.push(k); b.classList.add('shd'); b.classList.remove('ghost'); scratch({dur:.33, gain:.1, f:3800});
+    if (row.length > 1) note('ظلّلت خيارين في السؤال ' + (q + 1) + '. يُحتسب خطأ، امسح أحدهما بالممحاة.');
+  }
+  syncRow(q);
+});
+desk.addEventListener('click', e => {
+  const t = e.target.closest('[data-tool]'); if (t && desk.contains(t)) { setTool(t.dataset.tool); tap(.3); return; }
+  const v = e.target.closest('[data-view]'); if (v) { setView(v.dataset.view); tap(.3); }
+});
+$('#pPrev').addEventListener('click', () => turn(-1));
+$('#pNext').addEventListener('click', () => turn(1));
+function resetSub(){ clearTimeout(PP.conf); const b = $('#pSub'); b.classList.remove('confirm'); b.textContent = 'تسليم الورقة'; }
+$('#pSub').addEventListener('click', () => {
+  if (!live() || S.mode !== 'paper') return;
+  const b = $('#pSub');
+  if (b.classList.contains('confirm')) { resetSub(); finish('done'); return; }
+  const left = S.Q.length - marked();
+  b.classList.add('confirm'); b.textContent = left ? 'تأكيد التسليم (' + left + ' بلا تظليل)' : 'تأكيد التسليم';
+  clearTimeout(PP.conf); PP.conf = setTimeout(resetSub, 4500);
+});
+function buildPaper(){
+  PP.pages = paginate(); PP.page = 0; PP.sheet = []; PP.idsel = {}; PP.pst = {}; resetSub();
+  S.ans = []; S.dbl = [];
+  sheetEl.innerHTML = sheetHTML();
+  setTool('pencil'); setView('booklet'); renderPage(false); hudCount(); hudTime(S.total);
+}
+
 /* ---------- wiring ---------- */
 body.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
@@ -698,6 +1098,7 @@ body.addEventListener('click', e => {
   if (a === 'pick') { S.exam = EXAMS.find(x => x.id === b.dataset.exam); S.bankId = S.exam.banks[0]; viewSetup(); }
   else if (a === 'bank') { S.bankId = b.dataset.id; viewSetup(); }
   else if (a === 'mode') { S.mode = b.dataset.mode; viewSetup(); }
+  else if (a === 'len') { S.len = +b.dataset.len; viewSetup(); }
   else if (a === 'home') { viewHome(); }
   else if (a === 'setup') { viewSetup(); }
   else if (a === 'checkin') { S.bank = BANKS[S.bankId]; viewCheckin(); }
@@ -722,6 +1123,7 @@ scr.addEventListener('click', e => {
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') setPadUp(false);
   if (!live() || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (S.mode === 'paper') { if (e.key === 'ArrowLeft') turn(1); else if (e.key === 'ArrowRight') turn(-1); return; }
   if (e.key === 'Enter' && e.target === document.body) { next(false); return; }
   const n = '1234'.indexOf(e.key);
   if (n > -1 && n < S.Q[S.i].o.length) pick(n);

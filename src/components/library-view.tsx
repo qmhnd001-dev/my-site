@@ -79,7 +79,7 @@ export default function LibraryView({ initialTrack, initialFilter }: LibraryView
         <div>
           <p className="mb-2 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-medium text-muted">
             <Library size={14} className="text-brand" />
-            مكتبة نبع الذكية
+            مكتبة فهم الذكية
           </p>
           <h1 className="text-3xl font-bold sm:text-4xl">تعلّم المسار المناسب لك</h1>
           <p className="mt-2 max-w-2xl text-sm leading-7 text-muted">
